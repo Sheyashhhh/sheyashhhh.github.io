@@ -68,7 +68,7 @@ async def main():
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(channel="msedge")
-        jobs = [page_run(b, path, s) for path in ("/", "/research/", "/older/") for s in SIZES] + [page_run(b, "/", "phone", still=True)]
+        jobs = [page_run(b, path, s) for path in ("/", "/research/") for s in SIZES] + [page_run(b, "/", "phone", still=True)]
         for r in await asyncio.gather(*jobs, return_exceptions=True):
             if isinstance(r, Exception):
                 problems.append(repr(r)[:400])

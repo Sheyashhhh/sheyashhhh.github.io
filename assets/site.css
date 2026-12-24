@@ -51,7 +51,7 @@ p b{font-weight:750}
 #steps{list-style:none;padding:0;margin-top:16px;min-height:9.8em;line-height:1.4;font-variant-numeric:tabular-nums}
 #steps b{font-weight:800}
 #rest{align-content:start;background:var(--ink);padding:clamp(72px,9vw,120px) 0 0;min-height:auto;pointer-events:auto}
-#rest h1,#rest h2{color:#fff;padding:0 var(--gut) 40px}#rest h1{font-size:clamp(42px,5vw,80px)}#rest .top{color:#fff}
+#rest h2{color:#fff;padding:0 var(--gut) 40px}
 #rest ul{list-style:none;padding:0}
 #rest li{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) minmax(0,1.1fr);gap:8px clamp(20px,3vw,48px);align-items:center;padding:20px var(--gut)}
 #rest svg{width:104px;height:104px;overflow:visible;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
