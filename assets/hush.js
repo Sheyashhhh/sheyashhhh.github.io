@@ -274,9 +274,11 @@ function listen() {
 
 /* ---- draw ---- */
 function go(name) { scene = name; if (!still.matches && name !== "word") noise = Math.max(noise, .45); lay(); tip.hidden = true; }
-const text = document.querySelectorAll("#hello p, section[data-scene]:not(#hello, #bye) > div"), GAP = 6;
+const text = document.querySelectorAll("#hello p, section[data-scene]:not(#hello, #bye) > div");
+let gap = 0, was = scrollY;
 function hush() {                                               // where the words on screen are, in the picture's own coordinates
-  return Array.from(text, t => t.getBoundingClientRect()).filter(q => q.bottom > 0 && q.top < H).map(q => [q.left - GAP, q.top - off - GAP, q.right + GAP, q.bottom - off + GAP]);
+  gap = Math.max(Math.min(120, Math.abs(scrollY - was) * 1.5), gap * .8); was = scrollY;   // the page can move before the dots are redrawn, so flying dots keep further away while scrolling
+  return Array.from(text, t => t.getBoundingClientRect()).filter(q => q.bottom > 0 && q.top < H).map(q => [q.left - 6, q.top - off - 6, q.right + 6, q.bottom - off + 6]);
 }
 function frame() {
   requestAnimationFrame(frame);
@@ -296,7 +298,8 @@ function frame() {
     }
     const want = on[i] ? tr[i] : noise > .15 ? 1.4 : 0;
     r[i] += (want - r[i]) * .12;
-    for (const [L, T, R, B] of quiet) if (x[i] > L && x[i] < R && y[i] > T && y[i] < B) r[i] = 0;   // never on top of the words; it grows back once past them
+    const far = !on[i] || Math.abs(x[i] - tx[i]) + Math.abs(y[i] - ty[i]) > 8 ? gap : 0;
+    for (const [L, T, R, B] of quiet) if (x[i] > L && x[i] < R && y[i] > T - far && y[i] < B + far) r[i] = 0;   // never on top of the words; it grows back once past them
     if (r[i] < .25) continue;
     let p = paths.get(col[i]); if (!p) paths.set(col[i], p = new Path2D());
     p.moveTo(x[i] + r[i], y[i]); p.arc(x[i], y[i], r[i], 0, 6.2832);
