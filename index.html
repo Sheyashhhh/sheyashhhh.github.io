@@ -49,12 +49,19 @@
   <ol id="steps" aria-live="polite"></ol>
 </div></section>
 
-<section id="work" data-scene="money" data-bg="#27c281"><div>
-  <p class="tag"><b>My project</b> Where's My Money</p>
-  <h2>Everyone gets paid on Thursday</h2>
-  <p>A Dutch university shared its records of travel claims. I checked how long 4,054 of them took, from getting home to getting paid. Usually it was 22 days.</p>
-  <p><b>What I found:</b> you'd think approvals were the slow part, but they were only 15% of the wait. More than half was people not filing the claim yet. Another fifth was waiting for the payment run, because 99% of payments go out on a Monday or a Thursday.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/wheres-my-money" aria-label="See the project: Where's My Money">See the project</a> <span>SQL, Python, process mining</span></p>
+<section id="work" data-scene="court" data-bg="#27c281"><div>
+  <p class="tag"><b>My project</b> Settle or Sue</p>
+  <h2>Take the money</h2>
+  <p>Someone's cheque to you bounces, and they offer you part of it now. Do you take it or go to court?</p>
+  <p><b>What I found:</b> I went through 3.3 million Indian cheque-bounce cases, and six in ten were still open after two years. Even with a free lawyer and a sure win, waiting that long makes it worth only about 63% of the cheque today.</p>
+  <form id="court">
+    <label>Where<select id="place"></select></label>
+    <label>Cheque (₹)<input id="cheque" inputmode="numeric" autocomplete="off" value="5,00,000"></label>
+    <label class="wide">Chance you'd get paid <output for="chance">70%</output><input type="range" id="chance" min="10" max="100" step="5" value="70"></label>
+  </form>
+  <p id="floor" aria-live="polite"></p>
+  <p class="small">Cases filed 2014 to 2018. I assumed money costs you 15% a year, and a lawyer costs ₹20,000 plus ₹15,000 a year. It's a guide, not legal advice.</p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/settle-or-sue" aria-label="See the project: Settle or Sue">See the project</a> <span>SQL, DuckDB, survival analysis</span></p>
 </div></section>
 
 <section data-scene="late" data-bg="#f1f1ef"><div>
@@ -100,6 +107,7 @@
 <section id="rest" data-bg="#ff5226">
   <h2>More of my projects</h2>
   <ul>
+    <li style="background:#27c281"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#141214"/><path d="M0 -70V0L46 30" fill="none" stroke="#27c281" stroke-width="16"/></svg><h3><a href="https://github.com/Sheyashhhh/wheres-my-money">Where's My Money</a></h3><p>Why do travel refunds take three weeks? In 4,054 claims, more than half the wait was people not filing yet.</p></li>
     <li style="background:#d3ee4e"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#8a45d6"/><circle r="94" fill="#e3d0ff"/><circle r="87" cx="1" fill="#a877e8"/><circle r="84" cx="1" fill="#d5baff"/></svg><h3><a href="https://github.com/Sheyashhhh/mandi-arbitrage-engine">Mandi Arbitrage Engine</a></h3><p>Onions can cost more two states away, but is it worth sending a truck? I took 620,776 market prices and subtracted freight, fees and spoilage.</p></li>
     <li style="background:#f1f1ef"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M40 78L76 84L80 40Z" fill="#27c281"/><circle r="93" fill="#27c281"/></svg><h3><a href="https://github.com/Sheyashhhh/Complaint-Cartography">Complaint Cartography</a></h3><p>I went through 42,858 delivery app reviews, in English and Hinglish, to see what should be fixed first.</p></li>
     <li style="background:#ffcf1f"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0 -98A98 98 0 0 0 0 98Z" fill="#ff6a42"/><path d="M0 -98A98 98 0 0 1 0 98Z" fill="#f1f1ef"/></svg><h3><a href="https://github.com/Sheyashhhh/The-Experiment-Autopsy">The Experiment Autopsy</a></h3><p>If you check an A/B test every day, you can pick a false winner 23% of the time. I simulated it to see.</p></li>

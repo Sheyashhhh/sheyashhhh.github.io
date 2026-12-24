@@ -57,6 +57,18 @@ const LAY = {
     if (h < 60 && !phone) letters(say, { l: W * .54, t, w: W * .42, h: H * .55 });   // no room above: go beside it
     else letters(say, { l, t, w: W - 2 * l, h: Math.max(60, h) });
   },
+  court() {                                                     // 1,000 cases, stacked by the year they ended
+    const o = spot.open, ends = [1, 2, 3, 4].map(k => Math.round(o[k * 4 - 4]) - Math.round(o[k * 4])), piles = [...ends, Math.round(o[16])];
+    const names = phone ? ["Year 1", "Year 2", "Year 3", "Year 4", "Still open"] : ["In year 1", "Year 2", "Year 3", "Year 4", "Still open"];
+    const w = box.w / 5, base = box.t + box.h - 46, room = box.h - 90, across = Math.ceil(Math.sqrt(Math.max(560, ...piles) * w * .84 / room)), s = Math.min(w * .84 / across, room / Math.ceil(Math.max(560, ...piles) / across)); let i = 0;
+    piles.forEach((n, b) => {
+      const l = box.l + b * w;
+      for (let q = 0; q < n && i < N; q++) put(i++, l + (q % across + .5) * s, base - (Math.floor(q / across) + .5) * s, s * .4, b === 4 ? INK : "#0c6340");
+      labels.push([names[b], l, base + 22, 700], [n.toLocaleString("en-IN"), l, base + 43, 450]);
+    });
+    labels.push(["When 1,000 cases ended", box.l, box.t + 6, 700]);
+    spare(i);
+  },
   quakes() {
     const s = Math.min(box.w / 360, box.h / 150), L = box.l + (box.w - 360 * s) / 2, T = box.t + (box.h - 150 * s) / 2;
     data.quakes.forEach(([lon, lat, a, b], i) => {
@@ -76,16 +88,6 @@ const LAY = {
       for (let q = 0; q < whole + extra; q++) { const X = l + (q % cols + .5) * s, Y = base - (Math.floor(q / cols) + .5) * s;
         if (gone.has(q)) put(i++, X, Y, s * .13, RED); else put(i++, X, Y, s * .37, q >= whole ? RED : INK); }
       labels.push([name, l, base + 22, 700], [b === 0 ? `${k.lost.toLocaleString("en-IN")} lost` : b === 1 ? `${k.twice.toLocaleString("en-IN")} twice` : "none lost", l, base + 43, 450]);
-    });
-    spare(i);
-  },
-  money() {
-    const days = ["Mon", "Tue", "Wed", "Thu", "Fri"], w = box.w / 5, base = box.t + box.h - 46, most = Math.max(...data.paydays), cols = Math.ceil(Math.sqrt(most * w * .86 / (box.h - 60)));
-    const s = Math.min(w * .86 / cols, (box.h - 60) / Math.ceil(most / cols)); let i = 0;
-    days.forEach((d, b) => {
-      const l = box.l + b * w;
-      for (let q = 0; q < data.paydays[b]; q++) if (i < N) put(i++, l + (q % cols + .5) * s, base - (Math.floor(q / cols) + .5) * s, s * .38);
-      labels.push([d, l, base + 22, 700], [data.paydays[b].toLocaleString("en-IN"), l, base + 43, 450]);
     });
     spare(i);
   },
@@ -137,6 +139,34 @@ document.querySelectorAll("[data-fig]").forEach(b => {
 });
 
 /* ---- Kaprekar: biggest minus smallest, again and again ---- */
+/* ---- settle or sue: the same sum as worth() in the project's analyse.py ---- */
+const INDIA = { state: "", name: "All of India", open: data.court.india[0], tail: data.court.india[1] };
+let spot = INDIA;
+const towns = data.court.places.map(([state, name, open, tail]) => ({ state, name, open, tail }));
+function worth({ open, tail }, amount, chance, rate = .15, start = 20000, yearly = 15000) {
+  let paid = 0, years = 0;
+  for (let k = 0; k < 16; k++) { const d = Math.exp(-rate * (k + .5) / 4); paid += (open[k] - open[k + 1]) / 1000 * d; years += open[k] / 1000 * d; }
+  const later = Math.exp(-rate * 4) * open[16] / 1000 * Math.exp(-rate / 8) / (1 - (1 - tail) * Math.exp(-rate / 4));
+  return Math.max(0, chance * (paid + tail * later) - (start + yearly * (years + later) / 4) / amount);
+}
+function judge() {
+  const amount = +$("#cheque").value.replace(/\D/g, ""), chance = +$("#chance").value / 100, out = $("#floor");
+  $("#chance").previousElementSibling.value = Math.round(chance * 100) + "%";
+  if (!amount) { out.textContent = "Type the amount on the cheque."; return; }
+  const v = worth(spot, amount, chance), rs = Math.round(v * amount / 1000) * 1000, b = document.createElement("b");
+  b.textContent = rs ? `Take anything above ₹${rs.toLocaleString("en-IN")}.` : "Take whatever they offer.";
+  out.replaceChildren(b, rs ? ` That's ${Math.round(v * 100)}% of the cheque. ` : " A lawyer would cost more than you'd get back. ",
+    `${spot === INDIA ? "Across India" : "In " + spot.name}, ${Math.round(spot.open[8] / 10)}% of cases were still open after two years.`);
+}
+{
+  const menu = $("#place"), groups = {}; menu.add(new Option(INDIA.name, -1));
+  towns.forEach((t, i) => { if (!groups[t.state]) { groups[t.state] = document.createElement("optgroup"); groups[t.state].label = t.state; menu.append(groups[t.state]); } groups[t.state].append(new Option(t.name, i)); });
+  menu.onchange = () => { spot = towns[menu.value] || INDIA; judge(); if (scene === "court") lay(); };
+  $("#chance").oninput = judge;
+  $("#cheque").oninput = e => { const n = e.target.value.replace(/\D/g, "").slice(0, 10); e.target.value = n && (+n).toLocaleString("en-IN"); judge(); };
+  $("#court").onsubmit = e => e.preventDefault(); judge();
+}
+
 let walk;
 function road(n) { const out = []; while (n !== "6174") { const up = [...n].sort().join(""), down = [...up].reverse().join(""), d = String(down - up).padStart(4, "0"); out.push([down, up, d]); n = d; } return out; }
 function travel(e) {
@@ -198,7 +228,7 @@ function hover() {
 }
 addEventListener("pointerdown", e => {
   px = e.clientX; py = e.clientY; hover();
-  if (e.pointerType === "touch" && !e.target.closest("a,button,input,label") && tip.hidden && !still.matches) noise = Math.min(1, noise + .6);
+  if (e.pointerType === "touch" && !e.target.closest("a,button,input,label,select") && tip.hidden && !still.matches) noise = Math.min(1, noise + .6);
 });
 
 /* ---- type anywhere ---- */
@@ -209,7 +239,7 @@ const spell = t => {                                            // an empty word
   if (t && !end) back = setTimeout(() => spell(""), 9000);
 };
 addEventListener("keydown", e => {
-  if (e.target.matches("input") || e.ctrlKey || e.metaKey || e.altKey || !["name", "word"].includes(scene)) return;
+  if (e.target.matches("input,select") || e.ctrlKey || e.metaKey || e.altKey || !["name", "word"].includes(scene)) return;
   if (e.key === "Escape" && word) return spell("");
   if (e.key === "Backspace" && word) { e.preventDefault(); return spell(word.slice(0, -1)); }
   if (e.key === " " && word && !e.target.matches("a,button")) { e.preventDefault(); return spell((word + " ").slice(0, 12)); }
