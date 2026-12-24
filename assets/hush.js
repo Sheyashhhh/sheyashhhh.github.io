@@ -78,17 +78,18 @@ const LAY = {
     });
     spare(data.quakes.length);
   },
-  kill() {
-    const per = phone ? 100 : 50, k = data.kill, whole = Math.round(k.events / per), lost = Math.round(k.lost / per), twice = Math.round(k.twice / per);
-    const gap = box.w * .07, w = (box.w - 2 * gap) / 3, cols = phone ? 16 : 24, s = Math.min(w / cols, box.h * .9 / Math.ceil((whole + twice) / cols)), base = box.t + box.h - 46;
-    let i = 0;
-    [["Saves first", 0, lost], ["Saves late", twice, 0], ["Mine", 0, 0]].forEach(([name, extra, miss], b) => {
-      const l = box.l + b * (w + gap), gone = new Set();
-      for (let q = 0; gone.size < miss; q++) gone.add(Math.floor((q * .61803 % 1) * whole)); // positions of holes are illustrative, the count is real
-      for (let q = 0; q < whole + extra; q++) { const X = l + (q % cols + .5) * s, Y = base - (Math.floor(q / cols) + .5) * s;
-        if (gone.has(q)) put(i++, X, Y, s * .13, RED); else put(i++, X, Y, s * .37, q >= whole ? RED : INK); }
-      labels.push([name, l, base + 22, 700], [b === 0 ? `${k.lost.toLocaleString("en-IN")} lost` : b === 1 ? `${k.twice.toLocaleString("en-IN")} twice` : "none lost", l, base + 43, 450]);
+  gone() {                                                      // one made-up customer: every copy of their details, place by place
+    const now = data.gone[way] || data.gone.before, was = data.gone.before, edge = phone ? 82 : 122, h = (box.h - 40) / 7;
+    const across = Math.ceil(Math.max(...was) / 2) || 1, s = Math.min((box.w - edge) / across, h * .42); let i = 0;
+    PLACES.forEach((name, p) => {
+      const Y = box.t + 36 + p * h;
+      for (let q = 0; q < Math.max(was[p], now[p]); q++) {
+        const X = box.l + edge + (Math.floor(q / 2) + .5) * s, y = Y + (q % 2 + .5) * s;
+        put(i++, X, y, s * (q < now[p] ? .42 : .1), q < now[p] && way ? RED : INK);
+      }
+      labels.push([name, box.l, Y + s + 5, 700]);
     });
+    labels.push([`Where ${data.gone.name.split(" ")[0]}'s details are`, box.l, box.t + 6, 700]);
     spare(i);
   },
   late() {
@@ -137,6 +138,22 @@ document.querySelectorAll("[data-fig]").forEach(b => {
   const show = () => { if (fig === b.dataset.fig) return; fig = b.dataset.fig; document.querySelectorAll("[data-fig]").forEach(o => o.setAttribute("aria-pressed", o === b)); if (scene === "about") go("about"); };
   b.onclick = b.onfocus = show; b.onpointerenter = e => e.pointerType === "mouse" && show();
 });
+
+/* ---- forget me: what each way of deleting leaves behind, from the project's results file ---- */
+let way = "", morning;
+const PLACES = ["Shop app", "Change log", "Warehouse", "Reports", "Sent files", "Error log", "Backup"];
+function erase(to) {
+  way = to; clearTimeout(morning);
+  const sum = k => data.gone[k].reduce((a, b) => a + b, 0), b = document.createElement("b"), first = data.gone.name.split(" ")[0], all = sum("before");
+  document.querySelectorAll("[data-way]").forEach(o => o.setAttribute("aria-pressed", o.dataset.way === way.replace("next_morning", "tables")));
+  b.textContent = !way ? `${all} copies.` : way === "mine" ? "None left to read." : way === "next_morning" ? `Next morning: ${sum(way)}.` : `${sum(way)} of ${all} still there.`;
+  $("#left").replaceChildren(b, { "": " Pick a way to delete them.", button: " The profile is gone. The copies aren't.", tables: " Logs, backups and the files underneath still have them.",
+    next_morning: " The nightly update read the old log and put them back.", mine: ` Every copy was locked with ${first}'s own key. India's new rules want details kept for a year, so the key is locked away first, then destroyed.` }[way]);
+  if (scene === "gone") { if (!still.matches) noise = Math.max(noise, .35); lay(); }
+  if (way === "tables") morning = setTimeout(() => erase("next_morning"), 4500);
+}
+$("#who").textContent = data.gone.name.split(" ")[0];
+document.querySelectorAll("[data-way]").forEach(b => b.onclick = () => erase(b.dataset.way)); erase("");
 
 /* ---- Kaprekar: biggest minus smallest, again and again ---- */
 /* ---- settle or sue: the same sum as worth() in the project's analyse.py ---- */
