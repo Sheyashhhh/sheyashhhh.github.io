@@ -274,6 +274,10 @@ function listen() {
 
 /* ---- draw ---- */
 function go(name) { scene = name; if (!still.matches && name !== "word") noise = Math.max(noise, .45); lay(); tip.hidden = true; }
+const text = document.querySelectorAll("#hello p, section[data-scene]:not(#hello, #bye) > div"), GAP = 6;
+function hush() {                                               // where the words on screen are, in the picture's own coordinates
+  return Array.from(text, t => t.getBoundingClientRect()).filter(q => q.bottom > 0 && q.top < H).map(q => [q.left - GAP, q.top - off - GAP, q.right + GAP, q.bottom - off + GAP]);
+}
 function frame() {
   requestAnimationFrame(frame);
   if (document.hidden) return;
@@ -282,7 +286,7 @@ function frame() {
   if (ear) listen(); else noise *= .965;
   if (noise < .004) noise = 0;
   g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.translate(0, off);
-  const pull = .055 * (1 - noise) + .002, shake = noise * noise * 5.2, paths = new Map();
+  const pull = .055 * (1 - noise) + .002, shake = noise * noise * 5.2, paths = new Map(), quiet = hush();
   for (let i = 0; i < N; i++) {
     if (still.matches) { x[i] = tx[i]; y[i] = ty[i]; vx[i] = vy[i] = 0; }
     else {
@@ -292,6 +296,7 @@ function frame() {
     }
     const want = on[i] ? tr[i] : noise > .15 ? 1.4 : 0;
     r[i] += (want - r[i]) * .12;
+    for (const [L, T, R, B] of quiet) if (x[i] > L && x[i] < R && y[i] > T && y[i] < B) r[i] = 0;   // never on top of the words; it grows back once past them
     if (r[i] < .25) continue;
     let p = paths.get(col[i]); if (!p) paths.set(col[i], p = new Path2D());
     p.moveTo(x[i] + r[i], y[i]); p.arc(x[i], y[i], r[i], 0, 6.2832);
