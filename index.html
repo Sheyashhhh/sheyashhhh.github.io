@@ -74,48 +74,24 @@
   <p class="go"><a href="https://github.com/Sheyashhhh/forget-me" aria-label="See the project: Forget Me">See the project</a> <span>Python, SQL, dbt, DuckDB, encryption</span></p>
 </div></section>
 
-<section data-scene="late" data-bg="#f1f1ef"><div>
-  <p class="tag"><b>My project</b> Late by Design</p>
-  <h2>The light was amber</h2>
-  <p>The UK government rates its biggest projects every year, from green to red. I put fourteen years of those ratings together to see if they warn you about delays.</p>
-  <p><b>What I found:</b> mostly they don't. Two thirds of the delays longer than a year were on projects rated amber or better the year before.</p>
-  <p>I'd rather look at how other projects went. For the 232 that were tracked for three years or more, the end date had typically slipped by 1.2 years.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/late-by-design" aria-label="See the project: Late by Design">See the project</a> <span>Python, pandas, scikit-learn</span></p>
-</div></section>
-
-<section data-scene="quakes" data-bg="#ffcf1f"><div>
-  <p class="tag"><b>My project</b> First Guess</p>
-  <h2>The first number is a guess</h2>
-  <p>In July 2025 there was a huge earthquake off Kamchatka. Nineteen minutes later it was reported as 8.0. It was really 8.8, which is about sixteen times the energy.</p>
-  <p>Earthquake records get corrected like this a lot, and the old number just disappears. I wanted to keep the old ones, so I collected every version of 1,612 big earthquakes and saved what was known and when.</p>
-  <p><b>What I found:</b> the first number was too low 44% of the time and too high 26%. The rest were spot on.</p>
-  <p>Each dot is one earthquake. The red ones changed by 0.3 or more. I didn't draw the plate boundaries, that's just where they happen.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/first-guess" aria-label="See the project: First Guess">See the project</a> <span>Python, SQL, DuckDB</span></p>
-</div></section>
-
-<section data-scene="pid" data-bg="#ff9ccb"><div>
-  <p class="tag"><b>My research paper</b></p>
-  <h2>Hold it steady</h2>
-  <p>I co-wrote a paper on keeping blood pressure steady during dialysis, using a small chip that keeps checking it and correcting it.</p>
-  <p>This is a toy version. Red is where the pressure should be, and black is trying to follow it. Move the sliders and see if you can stop the wobble.</p>
-  <div class="knobs">
-    <label>Push<input type="range" id="kp" min="0" max="40" step="0.5" value="26"><output for="kp"></output></label>
-    <label>Memory<input type="range" id="ki" min="0" max="30" step="0.5" value="3"><output for="ki"></output></label>
-    <label>Brakes<input type="range" id="kd" min="0" max="12" step="0.25" value="1"><output for="kd"></output></label>
-  </div>
-  <p class="go"><a href="research/">Read about the paper</a> <span>IEEE, 2026</span></p>
+<section id="deadline" data-scene="wait" data-bg="#f1f1ef"><div>
+  <p class="tag"><b>My project</b> The Moving Deadline</p>
+  <h2>Is that date real?</h2>
+  <p>The team behind Kubernetes, which runs a lot of the internet, plans in public. Every new feature gets a release date, and every change to that date is saved. I checked 709 plans against what really shipped.</p>
+  <label class="slide">Let time pass<input type="range" id="later" min="0" max="12" step="1" value="0"></label>
+  <p id="out"></p>
+  <p><b>What I found:</b> a date in the current release held 85% of the time. A date further away held 19%, and picking a new one didn't help. So I'd only promise what's being worked on now, and give a range for the rest.</p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/moving-deadline" aria-label="See the project: The Moving Deadline">See the project</a> <span>Python, git history, survival analysis</span></p>
 </div></section>
 
 <section id="rest" data-bg="#ff5226">
-  <h2>More of my projects</h2>
+  <h2>More of my work</h2>
   <ul>
-    <li style="background:#27c281"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#141214"/><path d="M0 -70V0L46 30" fill="none" stroke="#27c281" stroke-width="16"/></svg><h3><a href="https://github.com/Sheyashhhh/wheres-my-money">Where's My Money</a></h3><p>Why do travel refunds take three weeks? In 4,054 claims, more than half the wait was people not filing yet.</p></li>
-    <li style="background:#c8a8ff"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="86" fill="none" stroke="#141214" stroke-width="24" stroke-dasharray="11 7.01"/><circle r="48" fill="#141214"/></svg><h3><a href="https://github.com/Sheyashhhh/kill-nine">Kill Nine</a></h3><p>I saved every Wikipedia edit from a live feed and crashed my program thirty times while it ran. All 81,546 made it, once each.</p></li>
-    <li style="background:#d3ee4e"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#8a45d6"/><circle r="94" fill="#e3d0ff"/><circle r="87" cx="1" fill="#a877e8"/><circle r="84" cx="1" fill="#d5baff"/></svg><h3><a href="https://github.com/Sheyashhhh/mandi-arbitrage-engine">Mandi Arbitrage Engine</a></h3><p>Onions can cost more two states away, but is it worth sending a truck? I took 620,776 market prices and subtracted freight, fees and spoilage.</p></li>
-    <li style="background:#f1f1ef"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M40 78L76 84L80 40Z" fill="#27c281"/><circle r="93" fill="#27c281"/></svg><h3><a href="https://github.com/Sheyashhhh/Complaint-Cartography">Complaint Cartography</a></h3><p>I went through 42,858 delivery app reviews, in English and Hinglish, to see what should be fixed first.</p></li>
-    <li style="background:#ffcf1f"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0 -98A98 98 0 0 0 0 98Z" fill="#ff6a42"/><path d="M0 -98A98 98 0 0 1 0 98Z" fill="#f1f1ef"/></svg><h3><a href="https://github.com/Sheyashhhh/The-Experiment-Autopsy">The Experiment Autopsy</a></h3><p>If you check an A/B test every day, you can pick a false winner 23% of the time. I simulated it to see.</p></li>
-    <li style="background:#ff9ccb"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#f1f1ef"/><path d="M97.8 -15.5L83.0 0.0L97.8 15.5ZM97.2 18.9L78.0 28.4L86.6 48.0ZM84.9 51.0L63.6 53.4L64.9 74.7ZM62.3 76.9L41.5 71.9L35.5 92.4ZM32.2 93.6L14.4 81.7L1.7 99.0ZM-1.7 99.0L-14.4 81.7L-32.2 93.6ZM-35.5 92.4L-41.5 71.9L-62.3 76.9ZM-64.9 74.7L-63.6 53.4L-84.9 51.0ZM-86.6 48.0L-78.0 28.4L-97.2 18.9ZM-97.8 15.5L-83.0 0.0L-97.8 -15.5ZM-97.2 -18.9L-78.0 -28.4L-86.6 -48.0ZM-84.9 -51.0L-63.6 -53.4L-64.9 -74.7ZM-62.3 -76.9L-41.5 -71.9L-35.5 -92.4ZM-32.2 -93.6L-14.4 -81.7L-1.7 -99.0ZM1.7 -99.0L14.4 -81.7L32.2 -93.6ZM35.5 -92.4L41.5 -71.9L62.3 -76.9ZM64.9 -74.7L63.6 -53.4L84.9 -51.0ZM86.6 -48.0L78.0 -28.4L97.2 -18.9Z" fill="#d3160f"/></svg><h3><a href="https://github.com/Sheyashhhh/analyst-copilot-audit">Analyst's Copilot Audit</a></h3><p>A database full of traps, to catch AI writing SQL that looks right but isn't.</p></li>
-    <li style="background:#8fd3ff"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="83" fill="#ffcf1f"/><path d="M90.0 0.0L100.0 0.0M85.6 27.8L95.1 30.9M72.8 52.9L80.9 58.8M52.9 72.8L58.8 80.9M27.8 85.6L30.9 95.1M0.0 90.0L0.0 100.0M-27.8 85.6L-30.9 95.1M-52.9 72.8L-58.8 80.9M-72.8 52.9L-80.9 58.8M-85.6 27.8L-95.1 30.9M-90.0 0.0L-100.0 0.0M-85.6 -27.8L-95.1 -30.9M-72.8 -52.9L-80.9 -58.8M-52.9 -72.8L-58.8 -80.9M-27.8 -85.6L-30.9 -95.1M-0.0 -90.0L-0.0 -100.0M27.8 -85.6L30.9 -95.1M52.9 -72.8L58.8 -80.9M72.8 -52.9L80.9 -58.8M85.6 -27.8L95.1 -30.9" stroke="#ffcf1f" stroke-width="7" stroke-linecap="round"/></svg><h3><a href="https://github.com/Sheyashhhh/sukhega-kya">Sukhega Kya?</a></h3><p>Will your clothes dry today? I made a forecast for 24 cities, mainly because of the monsoon.</p></li>
+    <li style="background:#ffcf1f"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="92" fill="none" stroke="#141214" stroke-width="12"/><path d="M0 0V-80A80 80 0 1 1 -25 76Z" fill="#141214"/></svg><h3><a href="https://github.com/Sheyashhhh/ipo-money">Where the IPO Money Went</a></h3><p>Companies say what they'll do with your money. A year or more later, every loan had been repaid, but only 28% of the buildings and equipment were finished.</p></li>
+    <li style="background:#ff9d5c"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="90" fill="none" stroke="#141214" stroke-width="12" stroke-dasharray="26 21.12"/><circle cx="-30" r="17" fill="#141214"/><circle cx="30" r="17" fill="#141214"/></svg><h3><a href="https://github.com/Sheyashhhh/ghost-buses">Ghost Buses</a></h3><p>1 in 75 Boston buses never showed up. When one goes missing, the next is seven times as likely to go missing too. That tells you where to keep a spare driver.</p></li>
+    <li style="background:#8fd3ff"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#141214"/><path d="M-42 -40V40M-14 -40V40M14 -40V40M42 -40V40M-64 26L64 -26" stroke="#8fd3ff" stroke-width="13" stroke-linecap="round"/></svg><h3><a href="https://github.com/Sheyashhhh/worth-estimating">Are Estimates Worth It?</a></h3><p>Software teams spend hours guessing how big each task is. In 49,866 tasks, simply counting them predicted the work just as well.</p></li>
+    <li style="background:#ff9ccb"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#141214"/><path d="M-72 8H-34L-14 -48L14 52L32 8H72" fill="none" stroke="#ff9ccb" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></svg><h3><a href="research/">Hold It Steady</a></h3><p>My research paper, IEEE 2026. It's about a small chip that keeps blood pressure steady during dialysis by checking it and correcting it.</p></li>
+    <li style="background:#f1f1ef"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle cx="-66" cy="-66" r="26" fill="#141214"/><circle cx="0" cy="-66" r="26" fill="#141214"/><circle cx="66" cy="-66" r="26" fill="#141214"/><circle cx="-66" cy="0" r="26" fill="#141214"/><circle cx="0" cy="0" r="26" fill="#141214"/><circle cx="66" cy="0" r="26" fill="#141214"/><circle cx="-66" cy="66" r="26" fill="#141214"/><circle cx="0" cy="66" r="26" fill="#141214"/><circle cx="66" cy="66" r="26" fill="#141214"/></svg><h3><a href="older/">Older work</a></h3><p>Nine earlier projects, about refunds, earthquakes, onions and drying clothes.</p></li>
   </ul>
 </section>
 

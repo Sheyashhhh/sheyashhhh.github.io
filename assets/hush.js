@@ -4,7 +4,7 @@ const rest = $("#rest"), still = matchMedia("(prefers-reduced-motion:reduce)");
 const data = await fetch("data.json").then(r => r.json());
 await document.fonts.load('800 100px Anek', "Shreyash").catch(() => {});
 
-const INK = "#141214", RED = "#d3160f", RAG = ["", "#1d9a4b", "#8fae1b", "#f0a30a", "#ea6a12", "#d3160f"];
+const INK = "#141214", RED = "#d3160f";
 const upright = matchMedia("(max-width:600px), (max-width:1100px) and (orientation:portrait)");   // same test as the stylesheet: picture above the words
 let W, H, D, phone, tall, N, box;
 let x, y, vx, vy, tx, ty, r, tr, col, on, seed;
@@ -69,15 +69,6 @@ const LAY = {
     labels.push(["When 1,000 cases ended", box.l, box.t + 6, 700]);
     spare(i);
   },
-  quakes() {
-    const s = Math.min(box.w / 360, box.h / 150), L = box.l + (box.w - 360 * s) / 2, T = box.t + (box.h - 150 * s) / 2;
-    data.quakes.forEach(([lon, lat, a, b], i) => {
-      const X = L + ((lon + 360 - 25) % 360) * s, Y = T + (78 - lat) * s, moved = Math.abs(b - a) >= .295; // map cut through the Atlantic: the Pacific stays whole
-      put(i, X, Y, (phone ? .8 : 1.5) * Math.pow(1.9, b - 6) + .9, moved ? RED : INK);
-      hits.push([X, Y, `First ${a.toFixed(1)}, now ${b.toFixed(1)}`]);
-    });
-    spare(data.quakes.length);
-  },
   gone() {                                                      // one made-up customer: every copy of their details, place by place
     const now = data.gone[way] || data.gone.before, was = data.gone.before, edge = phone ? 82 : 122, h = (box.h - 40) / 7;
     const across = Math.ceil(Math.max(...was) / 2) || 1, s = Math.min((box.w - edge) / across, h * .42); let i = 0;
@@ -92,17 +83,18 @@ const LAY = {
     labels.push([`Where ${data.gone.name.split(" ")[0]}'s details are`, box.l, box.t + 6, 700]);
     spare(i);
   },
-  late() {
-    const edge = phone ? 50 : 104, w = (box.w - edge) / 5, names = w < 105 ? ["G", "A/G", "A", "A/R", "R"] : ["Green", "Amber/Green", "Amber", "Amber/Red", "Red"], lo = -1500, hi = 3700, Y = v => box.t + (hi - v) / (hi - lo) * (box.h - 40);
-    data.slips.forEach(([rate, days], i) => {
-      const spread = (((i * .754877) % 1) - .5) * w * .72;
-      put(i, box.l + edge + (rate - .5) * w + spread, Y(days) + (((i * .569840) % 1) - .5) * 5, phone ? 1.9 : 3, RAG[rate]);
+  wait() {                                                      // 128 promised releases: a block still waiting, and a pile for each release they came in
+    const n = data.wait.dots.length, w = box.w / 13, base = box.t + box.h - 46, room = box.h - 100, a = phone ? 26 : 19;
+    const s = Math.min(box.w / a, room * .5 / Math.ceil(n / a)), q = Math.min(w * .9 / 3, room * .42 / 8), high = new Array(13).fill(0);
+    data.wait.dots.forEach(([to, real], i) => {
+      const late = real && Math.max(0, real - to), out = real && late <= later, k = out ? high[late]++ : i;
+      const X = out ? box.l + late * w + (k % 3 + .5) * q : box.l + (k % a + .5) * s, Y = out ? base - (Math.floor(k / 3) + .5) * q : box.t + 22 + (Math.floor(k / a) + .5) * s;
+      put(i, X, Y, (out ? q : s) * .42, out ? INK : RED); hits.push([X, Y, `Promised for 1.${to}, ${real ? "came in 1." + real : "still not finished"}`]);
     });
-    names.forEach((n, i) => labels.push([n, box.l + edge + (i + .5) * w, box.t + box.h - 6, 700, "center"]));
-    labels.push([phone ? "+5 yrs" : "5 years late", box.l, Y(1826) + 5, 450], ["on time", box.l, Y(0) + 5, 450]);
-    spare(data.slips.length);
+    [["On time", 0], ["+3", 3], ["+6", 6], ["+9", 9], ["+12", 12]].forEach(([t, b]) => labels.push([t, box.l + b * w, base + 22, 700]));
+    labels.push(["Releases late, about four months each", box.l, base + 43, 450], ["Promised, still waiting", box.l, box.t + 6, 700]);
+    spare(n);
   },
-  pid() { pidStep(); },
 };
 /* ---- pictures of things I like ---- */
 const caption = (a, b) => labels.push([a, box.l, box.t + box.h - 20, 700], [b, box.l, box.t + box.h + 3, 450]);
@@ -155,7 +147,19 @@ function erase(to) {
 $("#who").textContent = data.gone.name.split(" ")[0];
 document.querySelectorAll("[data-way]").forEach(b => b.onclick = () => erase(b.dataset.way)); erase("");
 
-/* ---- Kaprekar: biggest minus smallest, again and again ---- */
+/* ---- the moving deadline: drag time forward, one release at a time ---- */
+let later = 0, clock;
+function pass(n) {
+  later = n; $("#later").value = n; const b = document.createElement("b"), all = data.wait.dots, out = all.filter(([to, real]) => real && real - to <= n).length, young = all.filter(([to, real]) => !real && data.wait.now - to < n).length;
+  const years = Math.floor(n / 3), months = n % 3 * 4, long = [years && `${years} year${years > 1 ? "s" : ""}`, months && `${months} months`].filter(Boolean).join(" and ");
+  b.textContent = n ? `${out} of ${all.length} are out.` : `${out} of ${all.length} came on time.`;
+  $("#out").replaceChildren(b, n ? ` That's ${n} release${n > 1 ? "s" : ""} late, or about ${long}.${young ? ` (${young} of the red ones are too new to have waited that long.)` : ""}` : " The red ones didn't.");
+  if (scene === "wait") lay();
+}
+$("#later").oninput = e => { clearTimeout(clock); clock = -1; $("#out").setAttribute("aria-live", "polite"); pass(+e.target.value); };
+const play = () => { if (later < 12 && clock !== -1) { pass(later + 1); clock = setTimeout(play, 750); } };   // plays once by itself; touching the slider takes over
+pass(still.matches ? 3 : 0);
+
 /* ---- settle or sue: the same sum as worth() in the project's analyse.py ---- */
 const INDIA = { state: "", name: "All of India", open: data.court.india[0], tail: data.court.india[1] };
 let spot = INDIA;
@@ -184,6 +188,7 @@ function judge() {
   $("#court").onsubmit = e => e.preventDefault(); judge();
 }
 
+/* ---- Kaprekar: biggest minus smallest, again and again ---- */
 let walk;
 function road(n) { const out = []; while (n !== "6174") { const up = [...n].sort().join(""), down = [...up].reverse().join(""), d = String(down - up).padStart(4, "0"); out.push([down, up, d]); n = d; } return out; }
 function travel(e) {
@@ -204,34 +209,12 @@ $("#digits").oninput = e => { e.target.value = e.target.value.replace(/\D/g, "")
 
 function lay() { labels = []; hits = []; LAY[scene](); if (still.matches) { x.set(tx); y.set(ty); r.set(tr); noise = 0; } }
 
-/* ---- a real PID loop pushing a slow, slightly springy load ---- */
-const pid = { v: 0, s: 0, sum: 0, trace: new Array(360).fill(0), goal: new Array(360).fill(0), t: 0 }, knob = k => +$("#" + k).value;
-function pidStep(warm) {
-  for (let q = 0; q < 2; q++) {
-    pid.t += 1 / 60;
-    const goal = Math.floor(pid.t / 3) % 2 ? .22 : .78, err = goal - pid.v, dt = 1 / 60;
-    pid.sum = Math.max(-2, Math.min(2, pid.sum + err * dt));
-    const push = Math.max(-60, Math.min(60, knob("kp") * err + knob("ki") * pid.sum - knob("kd") * pid.s));
-    pid.s += (push - 2 * pid.s) * dt; pid.v = Math.max(-.3, Math.min(1.3, pid.v + pid.s * dt));
-    if (q) { pid.trace.push(pid.v); pid.trace.shift(); pid.goal.push(goal); pid.goal.shift(); }
-  }
-  if (warm) return;
-  const M = Math.floor(N * .62), n = pid.trace.length;
-  for (let i = 0; i < N; i++) {
-    const line = i < M, u = line ? i / M : (i - M) / (N - M), k = Math.min(n - 1, Math.floor(u * n)), v = line ? pid.trace[k] : pid.goal[k];
-    put(i, box.l + u * box.w, box.t + box.h * (1 - Math.max(-.1, Math.min(1.1, v))) + (line ? (seed[i] - .5) * 16 : 0), line ? 2 : 1.3, line ? INK : RED);
-  }
-}
-document.querySelectorAll(".knobs input").forEach(k => { const show = () => k.nextElementSibling.value = k.value; k.oninput = show; show(); });
-
-for (let k = 0; k < 420; k++) pidStep(true);                      // arrive with the wobble already on screen
-
 /* ---- noise comes from you ---- */
 let px = -1, py = -1, pt = 0;
 addEventListener("pointermove", e => {
   off = here.getBoundingClientRect().top;
   const now = performance.now(), dt = Math.max(8, now - pt);
-  if (px >= 0 && e.pointerType === "mouse" && scene !== "pid" && !still.matches) {
+  if (px >= 0 && e.pointerType === "mouse" && !still.matches) {
     const speed = Math.hypot(e.clientX - px, e.clientY - py) / dt;      // px per ms
     if (speed > 2.6) noise = Math.min(1, noise + (speed - 2.6) * .05);  // an ordinary reach for a link stays quiet
   }
@@ -298,11 +281,10 @@ function frame() {
   off = here.getBoundingClientRect().top;                                             // the picture belongs to its section and scrolls with it
   if (ear) listen(); else noise *= .965;
   if (noise < .004) noise = 0;
-  if (scene === "pid" && !(still.matches && pid.t > 9)) pidStep();
   g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.translate(0, off);
-  const pull = .055 * (1 - noise) + .002, shake = noise * noise * 5.2, paths = new Map(), quick = scene === "pid" && noise < .05;
+  const pull = .055 * (1 - noise) + .002, shake = noise * noise * 5.2, paths = new Map();
   for (let i = 0; i < N; i++) {
-    if (still.matches || (quick && Math.abs(tx[i] - x[i]) < 3)) { x[i] = tx[i]; y[i] = ty[i]; vx[i] = vy[i] = 0; }
+    if (still.matches) { x[i] = tx[i]; y[i] = ty[i]; vx[i] = vy[i] = 0; }
     else {
       vx[i] = (vx[i] + (tx[i] - x[i]) * pull + (Math.random() - .5) * shake) * .8;
       vy[i] = (vy[i] + (ty[i] - y[i]) * pull + (Math.random() - .5) * shake) * .8;
@@ -334,6 +316,7 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
     here = e.target; word = ""; clearTimeout(back); $("#word").value = "";
     if (scene === "word") scene = "";
     if (here.id === "kap" && !$("#steps").children.length) travel();
+    if (here.id === "deadline" && !clock && !still.matches) clock = setTimeout(play, 1800);
   }
   if (scene !== e.target.dataset.scene) go(e.target.dataset.scene);
 }), { rootMargin: "-49% 0px -50% 0px" });
