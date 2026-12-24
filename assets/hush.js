@@ -209,6 +209,28 @@ $("#digits").oninput = e => { e.target.value = e.target.value.replace(/\D/g, "")
 
 function lay() { labels = []; hits = []; LAY[scene](); if (still.matches) { x.set(tx); y.set(ty); r.set(tr); noise = 0; } }
 
+/* ---- the two small pictures in the list ---- */
+for (const [name, [done, all]] of Object.entries(data.ipo)) {
+  const row = document.createElement("i"); row.setAttribute("aria-hidden", "true");
+  for (let k = 0; k < all; k++) { const dot = document.createElement("span"); dot.style.setProperty("--n", k); if (k < done) dot.className = "full"; row.append(dot); }
+  $("#bars").append(`${name}: ${done} of ${all}`, row);
+}
+{
+  const road = $("#road"), make = (tag, set, to = road) => { const e = document.createElementNS(road.namespaceURI, tag); for (const k in set) e.setAttribute(k, set[k]); to.append(e); return e; };
+  make("path", { d: "M0 46H420", stroke: INK, "stroke-width": 3 });
+  for (let k = 0; k < 5; k++) {                                   // the third bus is on the timetable and never comes
+    const spot = make("g", { transform: `translate(${350 - k * 84} 0)` }), bus = make("g", { class: "drive", style: `--n:${k}` }, spot), look = $("#bus").getAttribute("d");
+    const body = make("path", { d: look, fill: INK, "fill-rule": "evenodd", class: k === 2 ? "was" : "" }, bus);
+    for (const X of [14, 50]) make("circle", { cx: X, cy: 38, r: 4.5, fill: INK }, k === 2 ? make("g", { class: "was" }, bus) : bus);
+    if (k === 2) make("path", { d: "M6 7H56Q61 7 61 12V41H1V12Q1 7 6 7Z", class: "gone" }, bus);
+  }
+  const watch = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.replace("wait", "play"); watch.unobserve(e.target); } }), { threshold: .9 });
+  for (const art of [$("#bars"), road]) {
+    art.classList.add("wait"); watch.observe(art);
+    art.closest("li").addEventListener("pointerenter", e => { if (e.pointerType !== "mouse" || !art.classList.contains("play") || art.getAnimations({ subtree: true }).some(a => a.playState === "running")) return; art.classList.remove("play"); art.getBoundingClientRect(); art.classList.add("play"); });
+  }
+}
+
 /* ---- noise comes from you ---- */
 let px = -1, py = -1, pt = 0;
 addEventListener("pointermove", e => {

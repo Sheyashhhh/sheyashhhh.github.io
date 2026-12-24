@@ -53,15 +53,15 @@
   <p class="tag"><b>My project</b> Settle or Sue</p>
   <h2>Take the money</h2>
   <p>Someone's cheque to you bounces, and they offer you part of it now. Do you take it or go to court?</p>
-  <p><b>What I found:</b> I went through 3.3 million Indian cheque-bounce cases, and six in ten were still open after two years. Even with a free lawyer and a sure win, waiting that long makes it worth only about 63% of the cheque today.</p>
+  <p><b>What I found:</b> I went through 3.3 million Indian cheque-bounce cases. They drag on so long that even a sure win with a free lawyer is worth only about 63% of the cheque today.</p>
   <form id="court">
     <label>Where<select id="place"></select></label>
     <label>Cheque (₹)<input id="cheque" inputmode="numeric" autocomplete="off" value="5,00,000"></label>
     <label class="wide">Chance you'd get paid <output for="chance">70%</output><input type="range" id="chance" min="10" max="100" step="5" value="70"></label>
   </form>
   <p id="floor" aria-live="polite"></p>
-  <p class="small">Cases filed 2014 to 2018. I assumed money costs you 15% a year, and a lawyer costs ₹20,000 plus ₹15,000 a year. It's a guide, not legal advice.</p>
   <p class="go"><a href="https://github.com/Sheyashhhh/settle-or-sue" aria-label="See the project: Settle or Sue">See the project</a> <span>SQL, DuckDB, survival analysis</span></p>
+  <p class="small">Cases filed 2014 to 2018. Assumes money costs you 15% a year and a lawyer ₹20,000 plus ₹15,000 a year. A guide, not legal advice.</p>
 </div></section>
 
 <section id="forget" data-scene="gone" data-bg="#c8a8ff"><div>
@@ -70,26 +70,26 @@
   <p>This is one customer of a shop I made up. Each dot is a copy of their phone number, email or address. They want it all gone.</p>
   <div class="pick"><button type="button" data-way="button">Delete account</button><button type="button" data-way="tables">Delete every row</button><button type="button" data-way="mine">Destroy the key</button></div>
   <p id="left" aria-live="polite"></p>
-  <p><b>What I found:</b> for 100 customers like this, deleting the account left 99% of the copies. Deleting every row left 65%, and most were back the next morning. Giving each customer their own key, then taking it away, left none.</p>
+  <p><b>What I found:</b> for 100 customers like this, deleting the account left 99% of the copies. Deleting every row left 65%, and most were back the next morning. Destroying the key that locks a customer's details left none.</p>
   <p class="go"><a href="https://github.com/Sheyashhhh/forget-me" aria-label="See the project: Forget Me">See the project</a> <span>Python, SQL, dbt, DuckDB, encryption</span></p>
 </div></section>
 
 <section id="deadline" data-scene="wait" data-bg="#f1f1ef"><div>
   <p class="tag"><b>My project</b> The Moving Deadline</p>
   <h2>Is that date real?</h2>
-  <p>The team behind Kubernetes, which runs a lot of the internet, plans in public. Every new feature gets a release date, and every change to that date is saved. I checked 709 plans against what really shipped.</p>
+  <p>The team behind Kubernetes, which runs a lot of the internet, plans its releases in public. I checked 709 of those plans against what really shipped.</p>
   <label class="slide">Let time pass<input type="range" id="later" min="0" max="12" step="1" value="0"></label>
   <p id="out"></p>
-  <p><b>What I found:</b> a date in the current release held 85% of the time. A date further away held 19%, and picking a new one didn't help. So I'd only promise what's being worked on now, and give a range for the rest.</p>
+  <p><b>What I found:</b> a date in the current release held 85% of the time. A later one held 19%, and picking a new date didn't help. So I'd only promise what's being worked on now, and give a range for the rest.</p>
   <p class="go"><a href="https://github.com/Sheyashhhh/moving-deadline" aria-label="See the project: The Moving Deadline">See the project</a> <span>Python, git history, survival analysis</span></p>
 </div></section>
 
 <section id="rest" data-bg="#ff5226">
   <h2>More of my work</h2>
   <ul>
-    <li style="background:#ffcf1f"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="92" fill="none" stroke="#141214" stroke-width="12"/><path d="M0 0V-80A80 80 0 1 1 -25 76Z" fill="#141214"/></svg><h3><a href="https://github.com/Sheyashhhh/ipo-money">Where the IPO Money Went</a></h3><p>Companies say what they'll do with your money. A year or more later, every loan had been repaid, but only 28% of the buildings and equipment were finished.</p></li>
-    <li style="background:#ff9d5c"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="90" fill="none" stroke="#141214" stroke-width="12" stroke-dasharray="26 21.12"/><circle cx="-30" r="17" fill="#141214"/><circle cx="30" r="17" fill="#141214"/></svg><h3><a href="https://github.com/Sheyashhhh/ghost-buses">Ghost Buses</a></h3><p>1 in 75 Boston buses never showed up. When one goes missing, the next is seven times as likely to go missing too. That tells you where to keep a spare driver.</p></li>
-    <li style="background:#ff9ccb"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#141214"/><path d="M-72 8H-34L-14 -48L14 52L32 8H72" fill="none" stroke="#ff9ccb" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></svg><h3><a href="research/">Hold It Steady</a></h3><p>My research paper, IEEE 2026. It's about a small chip that keeps blood pressure steady during dialysis by checking it and correcting it.</p></li>
+    <li style="background:#ffcf1f"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="92" fill="none" stroke="#141214" stroke-width="12"/><path d="M0 0V-80A80 80 0 1 1 -25 76Z" fill="#141214"/></svg><div><h3><a href="https://github.com/Sheyashhhh/ipo-money">Where the IPO Money Went</a></h3><div class="bars" id="bars"></div></div><p>Companies say what they'll do with your money. A year or more later, every loan had been repaid, but only 28% of the buildings and equipment were finished.</p></li>
+    <li style="background:#ff9d5c"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="90" fill="none" stroke="#141214" stroke-width="12" stroke-dasharray="26 21.12"/><circle cx="-30" r="17" fill="#141214"/><circle cx="30" r="17" fill="#141214"/></svg><div><h3><a href="https://github.com/Sheyashhhh/ghost-buses">Ghost Buses</a></h3><svg class="road" id="road" viewBox="0 0 420 50" aria-hidden="true"><path id="bus" d="M5 6H57Q62 6 62 11V36H56A6 6 0 0 0 44 36H20A6 6 0 0 0 8 36H0V11Q0 6 5 6ZM6 13V23H18V13ZM23 13V23H35V13ZM40 13V23H52V13Z" fill-rule="evenodd" visibility="hidden"/></svg></div><p>1 in 75 Boston buses never showed up. When one goes missing, the next is seven times as likely to go missing too. That tells you where to keep a spare driver.</p></li>
+    <li style="background:#ff9ccb"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#141214"/><path d="M-72 8H-34L-14 -48L14 52L32 8H72" fill="none" stroke="#ff9ccb" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h3><a href="research/">Hold It Steady</a></h3></div><p>My research paper, IEEE 2026. It's about a small chip that keeps blood pressure steady during dialysis by checking it and correcting it.</p></li>
   </ul>
 </section>
 
