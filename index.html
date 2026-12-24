@@ -26,7 +26,7 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 <main>
 <section id="hello" data-scene="name" data-bg="#ff5226">
-  <nav class="top"><a href="#about">About</a><a href="#work">Work</a><a class="mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a></nav>
+  <nav class="top"><a href="#about">About</a><a href="#work">Projects</a><a class="mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a></nav>
   <h1 class="sr">Shreyash Mundhe</h1>
   <div><p>Give me a messy spreadsheet and I'll tell you what's going on in it.</p><p><span class="mouse">Shake the pointer to ruin my name, or type over it.</span><span class="touch">Tap to ruin my name.</span> Then <button type="button" id="mic">shush it with your voice</button>.</p></div>
 </section>
@@ -41,6 +41,7 @@
 </div></section>
 
 <section id="kap" data-scene="kap" data-bg="#8fd3ff"><div>
+  <p class="tag"><b>Just for fun</b></p>
   <h2>It always ends at 6174</h2>
   <p>Take any four digits, as long as they're not all the same. Make the biggest number you can with them, then the smallest, and subtract. Keep doing that with whatever you get.</p>
   <p>You'll end up at 6174, and it never takes more than seven steps. A schoolteacher from Devlali, D. R. Kaprekar, noticed this. He studied in Pune too.</p>
@@ -49,36 +50,42 @@
 </div></section>
 
 <section id="work" data-scene="money" data-bg="#27c281"><div>
+  <p class="tag"><b>My project</b> Where's My Money</p>
   <h2>Everyone gets paid on Thursday</h2>
   <p>A Dutch university shared its records of travel claims. I checked how long 4,054 of them took, from getting home to getting paid. Usually it was 22 days.</p>
-  <p>You'd think approvals were the slow part, but they were only 15% of the wait. More than half was people not filing the claim yet. Another fifth was waiting for the payment run, because 99% of payments go out on a Monday or a Thursday.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/wheres-my-money">Where's My Money</a> <span>SQL, Python, process mining</span></p>
+  <p><b>What I found:</b> you'd think approvals were the slow part, but they were only 15% of the wait. More than half was people not filing the claim yet. Another fifth was waiting for the payment run, because 99% of payments go out on a Monday or a Thursday.</p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/wheres-my-money" aria-label="See the project: Where's My Money">See the project</a> <span>SQL, Python, process mining</span></p>
 </div></section>
 
 <section data-scene="late" data-bg="#f1f1ef"><div>
+  <p class="tag"><b>My project</b> Late by Design</p>
   <h2>The light was amber</h2>
   <p>The UK government rates its biggest projects every year, from green to red. I put fourteen years of those ratings together to see if they warn you about delays.</p>
-  <p>Mostly they don't. Two thirds of the delays longer than a year were on projects rated amber or better the year before.</p>
+  <p><b>What I found:</b> mostly they don't. Two thirds of the delays longer than a year were on projects rated amber or better the year before.</p>
   <p>I'd rather look at how other projects went. For the 232 that were tracked for three years or more, the end date had typically slipped by 1.2 years.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/late-by-design">Late by Design</a> <span>Python, pandas, scikit-learn</span></p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/late-by-design" aria-label="See the project: Late by Design">See the project</a> <span>Python, pandas, scikit-learn</span></p>
 </div></section>
 
 <section data-scene="quakes" data-bg="#ffcf1f"><div>
+  <p class="tag"><b>My project</b> First Guess</p>
   <h2>The first number is a guess</h2>
   <p>In July 2025 there was a huge earthquake off Kamchatka. Nineteen minutes later it was reported as 8.0. It was really 8.8, which is about sixteen times the energy.</p>
   <p>Earthquake records get corrected like this a lot, and the old number just disappears. I wanted to keep the old ones, so I collected every version of 1,612 big earthquakes and saved what was known and when.</p>
+  <p><b>What I found:</b> the first number was too low 44% of the time and too high 26%. The rest were spot on.</p>
   <p>Each dot is one earthquake. The red ones changed by 0.3 or more. I didn't draw the plate boundaries, that's just where they happen.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/first-guess">First Guess</a> <span>Python, SQL, DuckDB</span></p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/first-guess" aria-label="See the project: First Guess">See the project</a> <span>Python, SQL, DuckDB</span></p>
 </div></section>
 
 <section data-scene="kill" data-bg="#c8a8ff"><div>
+  <p class="tag"><b>My project</b> Kill Nine</p>
   <h2>I crashed it thirty times</h2>
   <p>Wikipedia has a live feed of every edit. I wrote a program to save all of it, then killed it thirty times while it was running to see what would go missing.</p>
-  <p>Two common ways of doing this lost 2,750 edits and saved 18,500 twice. Mine got all 81,546, once each. An earlier version of mine lost two, because edits don't always arrive in order.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/kill-nine">Kill Nine</a> <span>Python, SQLite, live streams</span></p>
+  <p><b>What I found:</b> two common ways of doing this lost 2,750 edits and saved 18,500 twice. Mine got all 81,546, once each. An earlier version of mine lost two, because edits don't always arrive in order.</p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/kill-nine" aria-label="See the project: Kill Nine">See the project</a> <span>Python, SQLite, live streams</span></p>
 </div></section>
 
 <section data-scene="pid" data-bg="#ff9ccb"><div>
+  <p class="tag"><b>My research paper</b></p>
   <h2>Hold it steady</h2>
   <p>I co-wrote a paper on keeping blood pressure steady during dialysis, using a small chip that keeps checking it and correcting it.</p>
   <p>This is a toy version. Red is where the pressure should be, and black is trying to follow it. Move the sliders and see if you can stop the wobble.</p>
@@ -91,7 +98,7 @@
 </div></section>
 
 <section id="rest" data-bg="#ff5226">
-  <h2>Everything else</h2>
+  <h2>More of my projects</h2>
   <ul>
     <li style="background:#d3ee4e"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#8a45d6"/><circle r="94" fill="#e3d0ff"/><circle r="87" cx="1" fill="#a877e8"/><circle r="84" cx="1" fill="#d5baff"/></svg><h3><a href="https://github.com/Sheyashhhh/mandi-arbitrage-engine">Mandi Arbitrage Engine</a></h3><p>Onions can cost more two states away, but is it worth sending a truck? I took 620,776 market prices and subtracted freight, fees and spoilage.</p></li>
     <li style="background:#f1f1ef"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M40 78L76 84L80 40Z" fill="#27c281"/><circle r="93" fill="#27c281"/></svg><h3><a href="https://github.com/Sheyashhhh/Complaint-Cartography">Complaint Cartography</a></h3><p>I went through 42,858 delivery app reviews, in English and Hinglish, to see what should be fixed first.</p></li>
