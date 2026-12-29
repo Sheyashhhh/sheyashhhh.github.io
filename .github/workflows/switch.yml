@@ -6,7 +6,7 @@ on:
       show:
         description: What should people see first?
         type: choice
-        options: [resume, film, dots]
+        options: [resume, dots]
 permissions:
   contents: write
   pages: write

@@ -1,6 +1,6 @@
 # shreyhush
 
-Personal site of Shreyash Mundhe. There are three versions: `resume/`, one plain page where every orange number opens to show where it came from, `film/`, one bad day on one street, and `dots/`, thousands of dots that are all noise until you hold still.
+Personal site of Shreyash Mundhe. There are two versions: `resume/`, one plain page where every orange number opens to show where it came from, and `dots/`, thousands of dots that are all noise until you hold still.
 
 The home page is a copy of one of them. To change which, open Actions, pick **Switch the home page** and press Run workflow. Only the owner can. Changed the page that is showing? Copy its `index.html` over the main one too.
 
