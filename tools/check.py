@@ -21,6 +21,9 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 BASE, OUT = f"http://127.0.0.1:{server.server_port}", Path(sys.argv[1])
 SIZES = {"desktop": (1440, 900), "phone": (390, 844)}
 problems = []
+ROOT = Path(__file__).resolve().parents[1]
+if (ROOT / "index.html").read_text("utf-8") not in [(ROOT / v / "index.html").read_text("utf-8") for v in ("film", "dots")]:
+    problems.append("index.html is not a copy of the film or the dots page")
 gate = asyncio.Semaphore(3)
 
 
@@ -42,7 +45,7 @@ async def check(browser, path, size, still=False):
     over = await page.evaluate("document.documentElement.scrollWidth - innerWidth")
     if over > 0:
         problems.append(f"{tag}: scrolls sideways by {over}px")
-    if path == "/":
+    if path == "/dots/":
         for n, s in enumerate(await page.query_selector_all("section")):
             await s.evaluate("e => e.scrollIntoView({behavior: 'instant'})")
             await page.wait_for_timeout(300 if still else 2300)
@@ -68,7 +71,7 @@ async def main():
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(channel="msedge")
-        jobs = [page_run(b, path, s) for path in ("/", "/research/", "/film/") for s in SIZES] + [page_run(b, "/", "phone", still=True)]
+        jobs = [page_run(b, path, s) for path in ("/", "/dots/", "/research/") for s in SIZES] + [page_run(b, "/dots/", "phone", still=True)]
         for r in await asyncio.gather(*jobs, return_exceptions=True):
             if isinstance(r, Exception):
                 problems.append(repr(r)[:400])

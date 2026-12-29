@@ -25,7 +25,7 @@ a{text-decoration-thickness:2px;text-underline-offset:.18em}a:hover{text-decorat
 .lead{font-size:var(--say);line-height:1.22;letter-spacing:-.012em;max-width:26em;margin-top:.4em;text-wrap:pretty}
 dl{display:grid;grid-template-columns:9em 1fr;gap:34px 24px;margin-top:64px}
 dt{font-weight:700}dd p+p{margin-top:12px}dd a{font-weight:700;margin-right:.35em}
-.end{margin-top:56px;font-weight:700}.small{font-size:16px}
+.end{margin-top:56px;font-weight:700}.end~p{margin-top:12px}.small{font-size:16px}
 @media (max-height:480px) and (orientation:landscape){:root{--say:17px}#says>div{top:18px;width:48vw}#says p+p{margin-top:.35em}#says .tag,#says a{font-size:15px}.advice ul{font-size:14px;margin-top:.3em}.advice li{padding:.1em 0}#bar{bottom:0}}
 @media (max-width:600px),(max-width:1100px) and (orientation:portrait){
   :root{--say:clamp(21px,min(6vw,3.1vh),38px)}

@@ -1,7 +1,7 @@
 // Every dot is a real record. Noise pushes dots off their place; quiet lets them return.
 const $ = s => document.querySelector(s), cv = $("#dots"), g = cv.getContext("2d"), tip = $("#tip");
 const rest = $("#rest"), still = matchMedia("(prefers-reduced-motion:reduce)");
-const data = await fetch("data.json").then(r => r.json());
+const data = await fetch(new URL("../data.json", import.meta.url)).then(r => r.json());
 await document.fonts.load('800 100px Anek', "Shreyash").catch(() => {});
 
 const INK = "#141214", RED = "#d3160f";

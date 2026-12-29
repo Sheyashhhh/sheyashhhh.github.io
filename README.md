@@ -1,8 +1,10 @@
 # shreyhush
 
-Personal site of Shreyash Mundhe. Thousands of dots, all noise until you hold still.
+Personal site of Shreyash Mundhe. There are two versions: `film/`, one bad day on one street, and `dots/`, thousands of dots that are all noise until you hold still.
 
-Plain HTML, CSS and one script. The dots are real records from three projects, copied into `data.json` by `tools/collect.py`. Microphone sound, if you allow it, never leaves the tab.
+The home page is a copy of one of them. To change which, open Actions, pick **Switch the home page** and press Run workflow. Only the owner can. Changed `film/index.html` or `dots/index.html`? Copy it over `index.html` too.
+
+Plain HTML, CSS and one script each. The dots are real records from three projects, copied into `data.json` by `tools/collect.py`. Microphone sound, if you allow it, never leaves the tab.
 
     python -m http.server 8000                 # run it
     python tools/card.py                       # redraw the picture shown when the link is shared

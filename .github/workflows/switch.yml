@@ -1,0 +1,34 @@
+name: Switch the home page
+run-name: Show the ${{ inputs.show }}
+on:
+  workflow_dispatch:
+    inputs:
+      show:
+        description: What should people see first?
+        type: choice
+        options: [film, dots]
+permissions:
+  contents: write
+  pages: write
+concurrency: switch
+jobs:
+  switch:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      SHOW: ${{ inputs.show }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the chosen version on the home page
+        run: |
+          cp "$SHOW/index.html" index.html
+          if git diff --quiet; then echo "The $SHOW is already the home page." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Show the $SHOW first"
+          git push -q
+      - name: Publish it
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          echo "The $SHOW is on its way. Give it a minute or two, then refresh." >> "$GITHUB_STEP_SUMMARY"
