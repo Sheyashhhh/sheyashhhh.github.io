@@ -22,8 +22,8 @@ BASE, OUT = f"http://127.0.0.1:{server.server_port}", Path(sys.argv[1])
 SIZES = {"desktop": (1440, 900), "phone": (390, 844)}
 problems = []
 ROOT = Path(__file__).resolve().parents[1]
-if (ROOT / "index.html").read_text("utf-8") not in [(ROOT / v / "index.html").read_text("utf-8") for v in ("film", "dots")]:
-    problems.append("index.html is not a copy of the film or the dots page")
+if (ROOT / "index.html").read_text("utf-8") not in [(ROOT / v / "index.html").read_text("utf-8") for v in ("resume", "film", "dots")]:
+    problems.append("index.html is not a copy of one of the versions")
 gate = asyncio.Semaphore(3)
 
 
@@ -71,7 +71,7 @@ async def main():
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(channel="msedge")
-        jobs = [page_run(b, path, s) for path in ("/", "/dots/", "/research/") for s in SIZES] + [page_run(b, "/dots/", "phone", still=True)]
+        jobs = [page_run(b, path, s) for path in ("/", "/resume/", "/film/", "/dots/", "/research/") for s in SIZES] + [page_run(b, "/dots/", "phone", still=True)]
         for r in await asyncio.gather(*jobs, return_exceptions=True):
             if isinstance(r, Exception):
                 problems.append(repr(r)[:400])
