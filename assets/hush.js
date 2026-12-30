@@ -8,7 +8,7 @@ const INK = "#141214", RED = "#d3160f";
 const upright = matchMedia("(max-width:600px), (max-width:1100px) and (orientation:portrait)");   // same test as the stylesheet: picture above the words
 let W, H, D, phone, tall, N, box;
 let x, y, vx, vy, tx, ty, r, tr, col, on, seed;
-let scene = "name", word = "", noise = 1, labels = [], hits = [], fig = "primes", grip = null, here = $("#hello"), off = 0;
+let scene = "name", word = "", noise = 1, labels = [], hits = [], fig = "primes", grip = null, caret = null, here = $("#hello"), off = 0;
 
 function resize() {
   D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; phone = upright.matches; tall = phone && W >= 600 && H >= 900;
@@ -45,7 +45,10 @@ function letters(lines, b, middle) {
   for (let Y = step / 2, row = 0; Y < c.height; Y += step, row++) for (let X = (row % 2) * step / 2; X < c.width; X += step)
     if (i < N && px[((Y | 0) * c.width + (X | 0)) * 4 + 3] > 128) put(i++, b.l + X, b.t + Y, step * .46);
   spare(i);
+  const last = lines.length - 1, end = k.measureText(lines[last]).width;
+  caret = { X: b.l + end + size * .05, T: b.t + last * size * .92 + size * .12, B: b.t + last * size * .92 + size * .8, step, wide: Math.max(2, Math.round(size * .05 / step)) };
 }
+
 const words = () => here.querySelector("div").getBoundingClientRect().top - here.getBoundingClientRect().top;   // where this section's text starts
 const LAY = {
   name() {
@@ -56,7 +59,7 @@ const LAY = {
   word() {                                                      // fill the space above the text, tails of y and g included
     const l = Math.max(20, Math.min(64, W * .04)), t = H < 480 ? 56 : 80, h = Math.min(H * .52, (words() - t - 24) / 1.14), say = [word.trim() || "say hi"];
     const b = h < 60 && !phone ? { l: W * .54, t, w: W * .42, h: H * .55 } : { l, t, w: W - 2 * l, h: Math.max(60, h) };   // no room above: go beside it
-    letters(say, b);
+    letters(say, b); Object.assign($("#word").style, { left: b.l + "px", top: b.t + "px", width: b.w + "px", height: b.h + "px" });   // the real, see-through text box lies over the word
   },
   court() {                                                     // 1,000 cases, stacked by the year they ended
     const o = spot.open, ends = [1, 2, 3, 4].map(k => Math.round(o[k * 4 - 4]) - Math.round(o[k * 4])), piles = [...ends, Math.round(o[16])];
@@ -189,7 +192,7 @@ function judge() {
   $("#court").onsubmit = e => e.preventDefault(); judge();
 }
 
-function lay() { labels = []; hits = []; LAY[scene](); if (still.matches) { x.set(tx); y.set(ty); r.set(tr); noise = 0; } }
+function lay() { labels = []; hits = []; caret = null; LAY[scene](); if (still.matches) { x.set(tx); y.set(ty); r.set(tr); noise = 0; } }
 
 /* ---- the two small pictures in the list ---- */
 for (const [name, [done, all]] of Object.entries(data.ipo)) {
@@ -235,10 +238,23 @@ addEventListener("pointerdown", e => {
   if (e.pointerType === "touch" && !e.target.closest("a,button,input,label,select") && tip.hidden && !still.matches) noise = Math.min(1, noise + .6);
 });
 
+/* ---- the dots stir round the pointer, so you can tell they're loose. Once, if nobody has touched anything, a ripple crosses the name by itself ---- */
+let near = false, touched = false, ripple = 0;
+for (const t of ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"]) addEventListener(t, e => { touched = true; if (e.pointerType) near = e.pointerType === "mouse"; }, { passive: true });
+document.documentElement.addEventListener("pointerleave", () => near = false);
+setTimeout(() => { if (!touched && scene === "name" && !still.matches && scrollY < 9) ripple = performance.now(); }, 2600);
+function stir() {                                               // where the stirring happens, and how wide
+  if (still.matches || !toy() || grip) return null;
+  const wide = Math.max(70, Math.min(130, W * .09));
+  if (near) return [px, py - off, wide];
+  const t = (performance.now() - ripple) / 1900; if (!ripple || t > 1 || scene !== "name" || !caret) return null;
+  return [caret.X * 1.15 * t, (caret.T + caret.B) / 2 - (caret.B - caret.T) * .65 + Math.sin(t * 6.3) * (caret.B - caret.T) * .6, wide];
+}
+
 /* ---- hold to swirl, let go and they fly home ---- */
 const toy = () => scene === "name" || scene === "word";
 addEventListener("pointerdown", e => {
-  if (!toy() || still.matches || e.button || e.target.closest("a,button,input,label,select,p")) return;
+  if (!toy() || still.matches || e.button || e.target.closest(e.pointerType === "mouse" ? "a,button,p" : "a,button,p,input")) return;
   grip = { since: performance.now(), wait: e.pointerType === "mouse" ? 90 : 220 }; document.body.classList.add("held");
 });
 const drop = () => { if (grip && performance.now() - grip.since > grip.wait) noise = Math.max(noise, .3); grip = null; document.body.classList.remove("held"); };
@@ -265,29 +281,31 @@ if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".mailto").fo
   a.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + a.getAttribute("href").slice(7); a.target = "_blank"; a.rel = "noopener";
 });
 
-/* ---- say shh: sound stays in this tab ---- */
+/* ---- the microphone: talking shakes the dots, going quiet or saying shh settles them. Sound stays in this tab ---- */
 let ear = null;
 $("#mic").onclick = async e => {
-  const b = e.currentTarget;
-  if (ear) { ear.stream.getTracks().forEach(t => t.stop()); ear.ctx.close(); ear = null; b.textContent = "shush it with your voice"; return; }
+  const b = e.currentTarget, tell = (t, on) => { b.setAttribute("aria-label", t); b.setAttribute("aria-pressed", on); };
+  if (ear) { ear.stream.getTracks().forEach(t => t.stop()); ear.ctx.close(); ear = null; tell("Shush it with your voice", false); return; }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, autoGainControl: false } });
     const ctx = new AudioContext(), an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(stream).connect(an);
-    ear = { stream, ctx, an, bins: new Uint8Array(an.frequencyBinCount), calm: 0 }; b.textContent = "say shhh (click to stop listening)";
-  } catch { b.textContent = "hold still, there's no microphone"; }
+    ear = { stream, ctx, an, bins: new Uint8Array(an.frequencyBinCount), calm: 0 }; tell("Listening. Press to stop", true); if (!still.matches) noise = 1;
+  } catch { b.disabled = true; tell("No microphone here", false); }
 };
 function listen() {
   ear.an.getByteFrequencyData(ear.bins);
   const hz = ear.ctx.sampleRate / 1024, band = (a, b) => { let s = 0, n = 0; for (let i = a / hz | 0; i < b / hz && i < ear.bins.length; i++, n++) s += ear.bins[i]; return s / n; };
   const hiss = band(2500, 8000), voice = band(120, 900);               // "shh" is all hiss, talking is mostly low
-  if (hiss > 45 && hiss > voice * .8) ear.calm = 2.5;
+  if (hiss > 45 && hiss > voice * .8) ear.calm = 1.5;
   ear.calm = Math.max(0, ear.calm - 1 / 60);
-  noise += ((ear.calm ? 0 : .8) - noise) * (ear.calm ? .08 : .02);
+  const loud = ear.calm ? 0 : Math.max(0, Math.min(1, (voice - 70) / 90));
+  noise += (loud - noise) * (loud > noise ? .2 : ear.calm ? .1 : .03);
 }
 
 /* ---- draw ---- */
 function go(name) { scene = name; if (!still.matches && name !== "word") noise = Math.max(noise, .45); lay(); tip.hidden = true; }
-const text = document.querySelectorAll("#hello > div, #bye p, section[data-scene]:not(#hello, #bye) > div");
+const text = document.querySelectorAll("#hello .top a, #mic, #hello > div, #bye p, section[data-scene]:not(#hello, #bye) > div");
+const canType = matchMedia("(hover:hover)");
 let gap = 0, was = scrollY;
 function hush() {                                               // where the words on screen are, in the picture's own coordinates
   gap = Math.max(40, Math.min(120, Math.abs(scrollY - was) * 1.5), gap * .8); was = scrollY;   // the page can move before the dots are redrawn, so flying dots keep further away while scrolling
@@ -303,6 +321,7 @@ function frame() {
   g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.translate(0, off);
   const pull = .055 * (1 - noise) + .002, shake = noise * noise * 5.2, paths = new Map(), quiet = hush();
   const spin = grip && performance.now() - grip.since > grip.wait, wide = Math.min(W, H) * .4, time = performance.now() / 1000;
+  const round = stir();
   for (let i = 0; i < N; i++) {
     if (still.matches) { x[i] = tx[i]; y[i] = ty[i]; vx[i] = vy[i] = 0; }
     else if (spin && on[i]) {                                     // three arms winding out from the pointer, loose at the edges
@@ -311,6 +330,10 @@ function frame() {
       x[i] += vx[i]; y[i] += vy[i];
     }
     else {
+      if (round && on[i]) {
+        const X = x[i] - round[0], Y = y[i] - round[1], d = Math.hypot(X, Y) || 1;
+        if (d < round[2]) { const f = 1 - d / round[2]; vx[i] += (X * 1.1 - Y * 1.7) / d * f; vy[i] += (Y * 1.1 + X * 1.7) / d * f; }
+      }
       vx[i] = (vx[i] + (tx[i] - x[i]) * pull + (Math.random() - .5) * shake) * .8;
       vy[i] = (vy[i] + (ty[i] - y[i]) * pull + (Math.random() - .5) * shake) * .8;
       x[i] += vx[i]; y[i] += vy[i];
@@ -324,6 +347,11 @@ function frame() {
     p.moveTo(x[i] + r[i], y[i]); p.arc(x[i], y[i], r[i], 0, 6.2832);
   }
   for (const [c, p] of paths) { g.fillStyle = c; g.fill(p); }
+  if (caret && !spin && noise < .12 && (scene === "word" || canType.matches) && (still.matches || performance.now() % 1060 < 560)) {   // a blinking cursor, made of dots
+    g.fillStyle = INK; g.beginPath(); const { X, T, B, step, wide } = caret;
+    for (let Y = T; Y < B; Y += step) for (let q = 0; q < wide; q++) { g.moveTo(X + q * step + step * .46, Y); g.arc(X + q * step, Y, step * .46, 0, 6.2832); }
+    g.fill();
+  }
   if (labels.length && noise < .3) {
     g.globalAlpha = 1 - noise / .3; g.fillStyle = INK;
     for (const [t, X, Y, wt, al] of labels) { g.font = `${wt} ${phone && !tall ? 14 : 18}px Anek, sans-serif`; g.textAlign = al || "left"; g.fillText(t, X, Y); }

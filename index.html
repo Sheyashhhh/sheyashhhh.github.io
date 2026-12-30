@@ -29,8 +29,7 @@
   <nav class="top"><a href="#about">About</a><a href="#work">Projects</a><a class="mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a></nav>
   <h1 class="sr">Shreyash Mundhe</h1>
   <div><p>Give me a messy spreadsheet and I'll tell you what's going on in it.</p>
-  <p><span class="mouse">Shake the pointer to ruin my name, or type over it.</span><span class="touch">Tap to ruin my name.</span> Then <button type="button" id="mic">shush it with your voice</button>.</p>
-  <p>Press and hold to swirl it.</p></div>
+  <button type="button" id="mic" aria-label="Shush it with your voice" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a3.5 3.5 0 0 1 3.5 3.5v5.5a3.5 3.5 0 0 1-7 0V6A3.5 3.5 0 0 1 12 2.5Z"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></div>
 </section>
 
 <section id="about" data-scene="about" data-bg="#d3ee4e"><div>
@@ -86,8 +85,7 @@
   </ul>
 </section>
 
-<section id="bye" data-scene="word" data-bg="#ff5226"><div>
-  <p><label for="word">Make it say something: </label><input id="word" maxlength="12" autocomplete="off" spellcheck="false" placeholder="your name"></p>
+<section id="bye" data-scene="word" data-bg="#ff5226"><input id="word" aria-label="Type something and the dots will spell it" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false"><div>
   <p><a class="mail mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a></p>
   <p>shreyash.mundhe03@gmail.com</p>
   <p><a href="https://github.com/Sheyashhhh">GitHub</a></p>
