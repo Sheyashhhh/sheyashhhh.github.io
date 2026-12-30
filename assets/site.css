@@ -10,11 +10,11 @@ a:hover{text-decoration-thickness:4px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .top{position:absolute;z-index:3;inset:0 0 auto;display:flex;gap:28px;padding:18px var(--gut);font-weight:650;pointer-events:auto}
 .top a{text-decoration:none}.top a:hover{text-decoration:underline}
-#mic,[data-sort],[data-fig]{all:unset;cursor:pointer;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
-#mic:hover,[data-sort]:hover{text-decoration-thickness:4px}
+#mic,[data-fig]{all:unset;cursor:pointer;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+#mic:hover{text-decoration-thickness:4px}
 [data-fig]{text-decoration:none;box-shadow:inset 0 -.12em var(--ink)}
 [data-fig]:hover,[data-fig][aria-pressed=true]{background:var(--ink);color:#d3ee4e;box-shadow:none;padding:.12em .28em 0;margin:0 -.1em}
-#mic:focus-visible,[data-sort]:focus-visible,[data-fig]:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#mic:focus-visible,[data-fig]:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 section{position:relative;z-index:1;min-height:100svh;padding:88px var(--gut) 60px;display:grid;align-content:center;scroll-snap-align:start;pointer-events:none}
 section>div{max-width:min(40vw,540px);pointer-events:auto}
 h1,h2{font-stretch:75%;font-weight:800;line-height:.92;letter-spacing:-.012em;text-wrap:balance}
@@ -77,7 +77,7 @@ p b{font-weight:750}
 #bye>div{max-width:min(90vw,700px)}
 #bye .mail{display:inline-block;overflow:clip;overflow-clip-margin:12px;margin-top:22px;font-stretch:75%;font-weight:800;font-size:clamp(64px,10vw,150px);line-height:.95;text-decoration-thickness:.06em;text-underline-offset:.1em}
 #bye{align-content:end}
-#bye p{width:fit-content}#bye [data-sort]{margin-left:14px}
+#bye p{width:fit-content}
 .held{user-select:none;-webkit-user-select:none}
 #word{font:inherit;font-weight:650;color:inherit;background:none;border:0;border-bottom:3px solid var(--ink);border-radius:0;padding:4px 0;width:11em}
 #word:focus-visible{outline:0;box-shadow:0 3px 0 var(--ink)}
@@ -92,7 +92,7 @@ pre{background:var(--ink);color:#fff;padding:20px 22px;overflow:auto;font:15px/1
 @media (hover:none){.mouse{display:none}.touch{display:inline}}
 #word::placeholder{color:var(--ink);opacity:.6}
 @media (max-width:900px){section>div{max-width:42vw}}
-@media (max-height:480px){section{padding-block:60px 36px}#bye .mail{font-size:64px;margin-top:10px}#word{width:6em}#hello p{font-size:17px}#hello>div{gap:16px 28px}#bye p{max-width:48vw}#bye [data-sort]{margin-left:0}}
+@media (max-height:480px){section{padding-block:60px 36px}#bye .mail{font-size:64px;margin-top:10px}#word{width:6em}#hello p{font-size:17px}#hello>div{gap:16px 28px}#bye p{max-width:48vw}}
 /* a laptop: the whole project on one screen */
 @media (min-width:901px) and (max-height:820px) and (orientation:landscape){
  #work,#forget,#deadline{padding-block:52px 24px;font-size:18px;line-height:1.38}

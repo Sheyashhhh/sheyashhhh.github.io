@@ -8,7 +8,7 @@ const INK = "#141214", RED = "#d3160f";
 const upright = matchMedia("(max-width:600px), (max-width:1100px) and (orientation:portrait)");   // same test as the stylesheet: picture above the words
 let W, H, D, phone, tall, N, box;
 let x, y, vx, vy, tx, ty, r, tr, col, on, seed;
-let scene = "name", word = "", noise = 1, labels = [], hits = [], fig = "primes", sorted = false, grip = null, here = $("#hello"), off = 0;
+let scene = "name", word = "", noise = 1, labels = [], hits = [], fig = "primes", grip = null, here = $("#hello"), off = 0;
 
 function resize() {
   D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; phone = upright.matches; tall = phone && W >= 600 && H >= 900;
@@ -39,44 +39,24 @@ function letters(lines, b, middle) {
   if (middle) b = { ...b, t: b.t + (b.h - size * .92 * lines.length) / 2 };
   font(size); k.textBaseline = "alphabetic";
   lines.forEach((t, i) => k.fillText(t, 0, size * .8 + i * size * .92));
-  const ends = lines.map(t => { let s = ""; return cut(t).map(c => [k.measureText(s += c).width, c.toLocaleLowerCase()]); });   // where each letter stops
-  from = [];
   const px = k.getImageData(0, 0, c.width, c.height).data;
   let area = 0; for (let i = 3; i < px.length; i += 4) if (px[i] > 128) area++;
   const step = Math.max(2, Math.sqrt(area / (N * .97))); let i = 0;
   for (let Y = step / 2, row = 0; Y < c.height; Y += step, row++) for (let X = (row % 2) * step / 2; X < c.width; X += step)
-    if (i < N && px[((Y | 0) * c.width + (X | 0)) * 4 + 3] > 128) {
-      const line = ends[Math.max(0, Math.min(lines.length - 1, Math.floor((Y - size * .02) / (size * .92))))];
-      from[i] = (line.find(q => X < q[0]) || line.at(-1))[1]; put(i++, b.l + X, b.t + Y, step * .46);
-    }
+    if (i < N && px[((Y | 0) * c.width + (X | 0)) * 4 + 3] > 128) put(i++, b.l + X, b.t + Y, step * .46);
   spare(i);
 }
-let from = [];                                                  // the letter each dot was part of
-const cut = t => window.Intl?.Segmenter ? Array.from(new Intl.Segmenter().segment(t), s => s.segment) : [...t];
-function piles(b, title) {                                      // the same dots, one pile for each letter they came from
-  const all = {}; from.forEach((c, i) => (all[c] ||= []).push(i));
-  const rows = Object.entries(all).sort((p, q) => q[1].length - p[1].length), most = rows[0][1].length;
-  const low = b.h < 170, w = Math.min(b.w / rows.length, b.w / 5), room = Math.max(24, b.h - (low ? 26 : 78)), base = b.t + b.h - (low ? 24 : 46);   // a short screen gets the letters only
-  let across = 1; while (Math.ceil(most / across) * w * .84 / across > room) across++;
-  const s = w * .84 / across;
-  rows.forEach(([c, dots], k) => {
-    dots.reverse().forEach((i, q) => { tx[i] = b.l + k * w + (q % across + .5) * s; ty[i] = base - (Math.floor(q / across) + .5) * s; tr[i] = s * .43; });
-    labels.push([c, b.l + k * w, base + 22, 800]); if (!low) labels.push([String(dots.length), b.l + k * w, base + 43, 450]);
-  });
-  if (!low) labels.push([title, b.l, b.t + 14, 700]);
-}
-
 const words = () => here.querySelector("div").getBoundingClientRect().top - here.getBoundingClientRect().top;   // where this section's text starts
 const LAY = {
   name() {
     const w = W - 2 * Math.max(20, Math.min(64, W * .04)), t = H < 480 ? 52 : phone ? 90 : 70, b = { l: (W - w) / 2, t, w, h: Math.max(60, words() - t - 28) };
-    letters(["Shreyash", "Mundhe"], b, phone); if (sorted) piles(b, "Dots in each letter of my name");
+    letters(["Shreyash", "Mundhe"], b, phone);
   },
   about() { FIG[fig](); },
   word() {                                                      // fill the space above the text, tails of y and g included
     const l = Math.max(20, Math.min(64, W * .04)), t = H < 480 ? 56 : 80, h = Math.min(H * .52, (words() - t - 24) / 1.14), say = [word.trim() || "say hi"];
     const b = h < 60 && !phone ? { l: W * .54, t, w: W * .42, h: H * .55 } : { l, t, w: W - 2 * l, h: Math.max(60, h) };   // no room above: go beside it
-    letters(say, b); if (sorted && from.length) piles({ ...b, h: Math.min(b.h * 1.14, words() - t - 12 > 60 ? words() - t - 12 : b.h) }, "Dots in each letter");
+    letters(say, b);
   },
   court() {                                                     // 1,000 cases, stacked by the year they ended
     const o = spot.open, ends = [1, 2, 3, 4].map(k => Math.round(o[k * 4 - 4]) - Math.round(o[k * 4])), piles = [...ends, Math.round(o[16])];
@@ -264,16 +244,10 @@ addEventListener("pointerdown", e => {
 const drop = () => { if (grip && performance.now() - grip.since > grip.wait) noise = Math.max(noise, .3); grip = null; document.body.classList.remove("held"); };
 for (const t of ["pointerup", "pointercancel", "blur"]) addEventListener(t, drop);
 
-/* ---- the name as a chart ---- */
-function sort(yes) {
-  sorted = yes; document.querySelectorAll("[data-sort]").forEach(b => b.textContent = yes ? "put it back" : b.dataset.sort);
-}
-document.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => { sort(!sorted); if (toy()) { if (!still.matches) noise = Math.max(noise, .25); lay(); } });
-
 /* ---- type anywhere ---- */
 let back;
 const spell = t => {                                            // an empty word gives the name back
-  word = t; const end = here.id === "bye"; if (end) $("#word").value = t; else sort(false);
+  word = t; const end = here.id === "bye"; if (end) $("#word").value = t;
   clearTimeout(back); go(t || end ? "word" : "name");
   if (t && !end) back = setTimeout(() => spell(""), 9000);
 };
@@ -366,7 +340,7 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
     for (let i = 0; i < N; i++)
       if (phone) { x[i] = box.l + Math.random() * box.w; y[i] = box.t + Math.random() * box.h; vx[i] = vy[i] = r[i] = 0; }   // start as noise inside the new picture, never fly over the words
       else y[i] += jump;                                                                                                       // same spot on screen, new section
-    here = e.target; drop(); sort(false); word = ""; clearTimeout(back); $("#word").value = "";
+    here = e.target; drop(); word = ""; clearTimeout(back); $("#word").value = "";
     if (scene === "word") scene = "";
     if (here.id === "deadline" && !clock && !still.matches) clock = setTimeout(play, 1800);
   }
