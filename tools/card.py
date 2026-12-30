@@ -29,7 +29,7 @@ DRAW = """async font => {
     if (away > .12 && rnd() < Math.pow(away, 1.9)) dot(x, y, .9 + rnd() * 2);
   }
   g.font = '560 29px Anek'; g.fontStretch = "normal"; g.textAlign = "center";
-  g.fillText("Give me a messy spreadsheet and", W / 2, 520); g.fillText("I'll tell you what's going on in it.", W / 2, 557);
+  g.fillText("Everyone has a guess. I go and check.", W / 2, 538);
   return out.toDataURL("image/png").split(",")[1];
 }"""
 

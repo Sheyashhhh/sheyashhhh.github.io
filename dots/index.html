@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shreyash Mundhe</title>
-<meta name="description" content="Shreyash Mundhe, Pune. Give me a messy spreadsheet and I'll tell you what's going on in it.">
+<meta name="description" content="Shreyash Mundhe, Pune. Everyone has a guess. I go and check.">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="shreyhush">
 <meta property="og:url" content="https://sheyashhhh.github.io/">
 <meta property="og:title" content="Shreyash Mundhe">
-<meta property="og:description" content="Give me a messy spreadsheet and I'll tell you what's going on in it.">
+<meta property="og:description" content="Everyone has a guess. I go and check.">
 <meta property="og:image" content="https://sheyashhhh.github.io/assets/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,14 @@
 <section id="hello" data-scene="name" data-bg="#ff5226">
   <nav class="top"><a href="#about">About</a><a href="#work">Projects</a><a class="mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a></nav>
   <h1 class="sr">Shreyash Mundhe</h1>
-  <div><p>Give me a messy spreadsheet and I'll tell you what's going on in it.</p>
+  <div><p id="line">Everyone has a guess. I go and check.</p>
+  <script>{                                                     // a different line each visit, never the same one twice in a row
+    const lines = ["Show me the thing that keeps breaking.", "Bring me the argument. I'll bring the numbers.", "Everyone has a guess. I go and check.", "Something doesn't add up. I'd like a look.", "Says who? Let me check."];
+    let last = -1; try { last = +(localStorage.getItem("line") ?? -1); } catch {}
+    const left = lines.map((_, i) => i).filter(i => i !== last), pick = left[Math.random() * left.length | 0];
+    try { localStorage.setItem("line", pick); } catch {}
+    document.getElementById("line").textContent = lines[pick];
+  }</script>
   <button type="button" id="mic" aria-label="Shush it with your voice" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a3.5 3.5 0 0 1 3.5 3.5v5.5a3.5 3.5 0 0 1-7 0V6A3.5 3.5 0 0 1 12 2.5Z"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></div>
 </section>
 
