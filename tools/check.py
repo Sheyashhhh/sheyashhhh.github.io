@@ -53,9 +53,6 @@ async def check(browser, path, size, still=False):
         if size == "desktop" and not still:
             await page.evaluate("scrollTo(0, 0)")
             await page.wait_for_timeout(600)
-            await page.keyboard.type("chai")
-            await page.wait_for_timeout(1800)
-            await page.screenshot(path=OUT / f"{tag}-typed.png")
             for i in range(14):
                 await page.mouse.move(200 + 1000 * (i % 2), 200 + 40 * i)
             await page.wait_for_timeout(120)

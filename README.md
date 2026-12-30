@@ -4,7 +4,7 @@ Personal site of Shreyash Mundhe. There are two versions: `resume/`, one plain p
 
 The home page is a copy of one of them. To change which, open Actions, pick **Switch the home page** and press Run workflow. Only the owner can. Changed the page that is showing? Copy its `index.html` over the main one too.
 
-Plain HTML, CSS and one script each. The dots are real records from three projects, copied into `data.json` by `tools/collect.py`. Microphone sound, if you allow it, never leaves the tab.
+Plain HTML, CSS and one script each. The dots are real records from three projects, copied into `data.json` by `tools/collect.py`.
 
     python -m http.server 8000                 # run it
     python tools/card.py                       # redraw the picture shown when the link is shared

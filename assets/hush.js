@@ -8,7 +8,7 @@ const INK = "#141214", RED = "#d3160f";
 const upright = matchMedia("(max-width:600px), (max-width:1100px) and (orientation:portrait)");   // same test as the stylesheet: picture above the words
 let W, H, D, phone, tall, N, box;
 let x, y, vx, vy, tx, ty, r, tr, col, on, seed;
-let scene = "name", word = "", noise = 1, labels = [], hits = [], fig = "primes", number = "6174", here = $("#hello"), off = 0;
+let scene = "name", noise = 1, labels = [], hits = [], fig = "primes", here = $("#hello"), off = 0;
 
 function resize() {
   D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; phone = upright.matches; tall = phone && W >= 600 && H >= 900;
@@ -51,9 +51,8 @@ const words = () => here.querySelector("div").getBoundingClientRect().top - here
 const LAY = {
   name() { const w = W - 2 * Math.max(20, Math.min(64, W * .04)), t = H < 480 ? 52 : phone ? 90 : 70; letters(["Shreyash", "Mundhe"], { l: (W - w) / 2, t, w, h: Math.max(60, words() - t - 28) }, phone); },
   about() { FIG[fig](); },
-  kap() { letters([number], box, true); },
   word() {                                                      // fill the space above the text, tails of y and g included
-    const l = Math.max(20, Math.min(64, W * .04)), t = H < 480 ? 56 : 80, h = Math.min(H * .52, (words() - t - 24) / 1.14), say = [word.trim() || "say hi"];
+    const l = Math.max(20, Math.min(64, W * .04)), t = H < 480 ? 56 : 80, h = Math.min(H * .52, (words() - t - 24) / 1.14), say = ["say hi"];
     if (h < 60 && !phone) letters(say, { l: W * .54, t, w: W * .42, h: H * .55 });   // no room above: go beside it
     else letters(say, { l, t, w: W - 2 * l, h: Math.max(60, h) });
   },
@@ -188,25 +187,6 @@ function judge() {
   $("#court").onsubmit = e => e.preventDefault(); judge();
 }
 
-/* ---- Kaprekar: biggest minus smallest, again and again ---- */
-let walk;
-function road(n) { const out = []; while (n !== "6174") { const up = [...n].sort().join(""), down = [...up].reverse().join(""), d = String(down - up).padStart(4, "0"); out.push([down, up, d]); n = d; } return out; }
-function travel(e) {
-  e?.preventDefault(); clearTimeout(walk);
-  const v = $("#digits").value, list = $("#steps"); list.textContent = "";
-  const say = (t, strong) => { const li = document.createElement("li"); li.append(t); if (strong) { const b = document.createElement("b"); b.textContent = strong; li.append(b); } list.append(li); };
-  if (!/^\d{4}$/.test(v)) return say("Four digits, please.");
-  if (new Set(v).size === 1) return say("Those just give 0. Try different digits.");
-  const steps = road(v); let i = 0;
-  const show = n => { number = n; if (scene === "kap") { lay(); } };
-  if (!steps.length) { show(v); return say("You started there. ", "6174"); }
-  show(v);
-  const next = () => { const [a, b, d] = steps[i++]; say(`${a} − ${b} = `, d); show(d); if (i < steps.length) walk = setTimeout(next, still.matches ? 0 : 1700); };
-  walk = setTimeout(next, still.matches ? 0 : 900);
-}
-$("#four").onsubmit = travel;
-$("#digits").oninput = e => { e.target.value = e.target.value.replace(/\D/g, ""); if (e.target.value.length === 4) travel(); };
-
 function lay() { labels = []; hits = []; LAY[scene](); if (still.matches) { x.set(tx); y.set(ty); r.set(tr); noise = 0; } }
 
 /* ---- the two small pictures in the list ---- */
@@ -253,46 +233,10 @@ addEventListener("pointerdown", e => {
   if (e.pointerType === "touch" && !e.target.closest("a,button,input,label,select") && tip.hidden && !still.matches) noise = Math.min(1, noise + .6);
 });
 
-/* ---- type anywhere ---- */
-let back;
-const spell = t => {                                            // an empty word gives the name back
-  word = t; const end = here.id === "bye"; if (end) $("#word").value = t;
-  clearTimeout(back); go(t || end ? "word" : "name");
-  if (t && !end) back = setTimeout(() => spell(""), 9000);
-};
-addEventListener("keydown", e => {
-  if (e.target.matches("input,select") || e.ctrlKey || e.metaKey || e.altKey || !["name", "word"].includes(scene)) return;
-  if (e.key === "Escape" && word) return spell("");
-  if (e.key === "Backspace" && word) { e.preventDefault(); return spell(word.slice(0, -1)); }
-  if (e.key === " " && word && !e.target.matches("a,button")) { e.preventDefault(); return spell((word + " ").slice(0, 12)); }
-  if (/^[\p{L}\p{N}!?]$/u.test(e.key)) spell((word + e.key).slice(0, 12));
-});
-$("#word").oninput = e => { word = e.target.value; lay(); };
-
 /* ---- mail: a computer may have no mail app, so open Gmail with my address filled in. Phones do have one. ---- */
 if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".mailto").forEach(a => {
   a.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + a.getAttribute("href").slice(7); a.target = "_blank"; a.rel = "noopener";
 });
-
-/* ---- say shh: sound stays in this tab ---- */
-let ear = null;
-$("#mic").onclick = async e => {
-  const b = e.currentTarget;
-  if (ear) { ear.stream.getTracks().forEach(t => t.stop()); ear.ctx.close(); ear = null; b.textContent = "shush it with your voice"; return; }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, autoGainControl: false } });
-    const ctx = new AudioContext(), an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(stream).connect(an);
-    ear = { stream, ctx, an, bins: new Uint8Array(an.frequencyBinCount), calm: 0 }; b.textContent = "say shhh (click to stop listening)";
-  } catch { b.textContent = "hold still, there's no microphone"; }
-};
-function listen() {
-  ear.an.getByteFrequencyData(ear.bins);
-  const hz = ear.ctx.sampleRate / 1024, band = (a, b) => { let s = 0, n = 0; for (let i = a / hz | 0; i < b / hz && i < ear.bins.length; i++, n++) s += ear.bins[i]; return s / n; };
-  const hiss = band(2500, 8000), voice = band(120, 900);               // "shh" is all hiss, talking is mostly low
-  if (hiss > 45 && hiss > voice * .8) ear.calm = 2.5;
-  ear.calm = Math.max(0, ear.calm - 1 / 60);
-  noise += ((ear.calm ? 0 : .8) - noise) * (ear.calm ? .08 : .02);
-}
 
 /* ---- draw ---- */
 function go(name) { scene = name; if (!still.matches && name !== "word") noise = Math.max(noise, .45); lay(); tip.hidden = true; }
@@ -307,7 +251,7 @@ function frame() {
   if (document.hidden) return;
   const q = rest.getBoundingClientRect(); if (q.top <= 0 && q.bottom >= H) return;   // nothing to see behind it
   off = here.getBoundingClientRect().top;                                             // the picture belongs to its section and scrolls with it
-  if (ear) listen(); else noise *= .965;
+  noise *= .965;
   if (noise < .004) noise = 0;
   g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.translate(0, off);
   const pull = .055 * (1 - noise) + .002, shake = noise * noise * 5.2, paths = new Map(), quiet = hush();
@@ -343,9 +287,7 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
     for (let i = 0; i < N; i++)
       if (phone) { x[i] = box.l + Math.random() * box.w; y[i] = box.t + Math.random() * box.h; vx[i] = vy[i] = r[i] = 0; }   // start as noise inside the new picture, never fly over the words
       else y[i] += jump;                                                                                                       // same spot on screen, new section
-    here = e.target; word = ""; clearTimeout(back); $("#word").value = "";
-    if (scene === "word") scene = "";
-    if (here.id === "kap" && !$("#steps").children.length) travel();
+    here = e.target;
     if (here.id === "deadline" && !clock && !still.matches) clock = setTimeout(play, 1800);
   }
   if (scene !== e.target.dataset.scene) go(e.target.dataset.scene);

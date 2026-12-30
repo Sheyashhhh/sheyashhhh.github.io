@@ -4,94 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shreyash Mundhe</title>
-<meta name="description" content="Shreyash Mundhe, Pune. When I see a number, I want to know where it came from.">
+<meta name="description" content="Shreyash Mundhe, Pune. Give me a messy spreadsheet and I'll tell you what's going on in it.">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/resume/resume.css">
+<link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="shreyhush">
 <meta property="og:url" content="https://sheyashhhh.github.io/">
 <meta property="og:title" content="Shreyash Mundhe">
-<meta property="og:description" content="When I see a number, I want to know where it came from.">
-<meta property="og:image" content="https://sheyashhhh.github.io/assets/resume.png">
+<meta property="og:description" content="Give me a messy spreadsheet and I'll tell you what's going on in it.">
+<meta property="og:image" content="https://sheyashhhh.github.io/assets/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shreyash Mundhe, above a grid of a hundred dots with some of them orange">
+<meta property="og:image:alt" content="The name Shreyash Mundhe made of dots, with loose dots scattered around it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sheyashhhh.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shreyash Mundhe","alternateName":"shreyhush","url":"https://sheyashhhh.github.io","affiliation":{"@type":"CollegeOrUniversity","name":"Vishwakarma Institute of Technology, Pune"}}</script>
-<script>/* old links into the dots version */ if (/^#(about|kap|work|forget|deadline|rest|bye)$/.test(location.hash)) location.replace("/dots/" + location.hash)</script>
+<noscript><style>#hello h1{position:static;width:auto;height:auto;clip-path:none;font-size:19vw}</style></noscript>
 </head>
 <body>
-<header>
-  <h1>Shreyash Mundhe</h1>
-  <nav><a href="mailto:shreyash.mundhe03@gmail.com">Mail me</a><a href="https://github.com/Sheyashhhh">GitHub</a></nav>
-</header>
+<canvas id="dots" aria-hidden="true"></canvas>
 <main>
-  <p class="lead">When I see a number, I want to know where it came from.<span class="how"> So press any <b>orange</b> number here and I'll show you.</span></p>
+<section id="hello" data-scene="name" data-bg="#ff5226">
+  <nav class="top"><a href="#about">About</a><a href="#work">Projects</a><a class="mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a></nav>
+  <h1 class="sr">Shreyash Mundhe</h1>
+  <div><p>Give me a messy spreadsheet and I'll tell you what's going on in it.</p></div>
+</section>
 
-  <section>
-    <h2>Now</h2>
-    <div>
-      <p>I'm an intern at EasyIOL, working with eye surgery data.</p>
-      <p>I built a model that suggests which company's lenses to use, so profit goes up and the supply contracts are still met. I built another that plans surgeries, giving busier customers the earlier slots.</p>
-      <p>I also look after the pipelines the data comes through, with checks for bad data and reports that send themselves. Mostly Python, SQL, Postgres and MongoDB.</p>
-    </div>
-  </section>
+<section id="about" data-scene="about" data-bg="#d3ee4e"><div>
+  <h2>Hello, I'm Shreyash</h2>
+  <p>When I see a number, I want to know where it came from. So I end up digging through <button type="button" data-fig="bell" aria-pressed="false">messy data</button>, finding a <button type="button" data-fig="primes" aria-pressed="true">pattern</button> that looks odd, and following it <button type="button" data-fig="rule" aria-pressed="false">step by step</button> until it makes sense.</p>
+  <p>And if the data keeps breaking, I build something so it stops.</p>
+  <h3>Right now</h3>
+  <ul><li>Making sense of eye surgery data at EasyIOL, and building the pipelines it comes through</li><li>Finishing my electronics degree at VIT Pune in 2027</li></ul>
+  <p>If you want to talk or build something, <a class="mailto" href="mailto:shreyash.mundhe03@gmail.com">mail me</a>.</p>
+</div></section>
 
-  <section>
-    <h2>My projects</h2>
-    <div>
-      <article>
-        <h3>Settle or Sue</h3>
-        <p>Someone's cheque to you bounces, and they offer part of it now. Do you take it? I went through 3.3 million of these cases in India. After four years, <span class="keep"><button type="button" class="n" aria-expanded="false" aria-controls="from-settle-or-sue">almost 4 in 10</button></span> are still open. I'd take a fair offer.</p>
-        <div class="from" id="from-settle-or-sue"><div><figure><figcaption>Still open after four years</figcaption><div class="dots" data-of="100" data-on="37" role="img" aria-label="37 of 100"></div></figure><p>Cases filed from 2014 to 2018. The records stop in January 2019, so a case that hadn't ended by then counts as still waiting, not as finished.</p></div></div>
-        <p class="see"><a href="https://github.com/Sheyashhhh/settle-or-sue" aria-label="See the project: Settle or Sue">See the project</a> <span>SQL, DuckDB, survival analysis</span></p>
-      </article>
-      <article>
-        <h3>Ghost Buses</h3>
-        <p>In Boston, <span class="keep"><button type="button" class="n" aria-expanded="false" aria-controls="from-ghost-buses">1 in 75</button></span> buses never came. When one goes missing, the next is seven times as likely to go missing too. That's where I'd keep a spare driver.</p>
-        <div class="from" id="from-ghost-buses"><div><figure><figcaption>Buses that never came</figcaption><div class="dots" data-of="75" data-on="1" role="img" aria-label="1 of 75"></div></figure><p>96,599 of 7.2 million trips, January 2025 to November 2026. A gap in the records could be a bus nobody recorded, so I checked that the next bus really ran slower.</p></div></div>
-        <p class="see"><a href="https://github.com/Sheyashhhh/ghost-buses" aria-label="See the project: Ghost Buses">See the project</a> <span>SQL, DuckDB, Python</span></p>
-      </article>
-      <article>
-        <h3>Forget Me</h3>
-        <p>You ask a shop to delete you. What's left? I built a made-up shop to find out. Deleting the account left <span class="keep"><button type="button" class="n" aria-expanded="false" aria-controls="from-forget-me">99%</button></span> of the copies. Locking each person's details with their own key, then destroying the key, left none.</p>
-        <div class="from" id="from-forget-me"><div><figure><figcaption>Copies left after deleting the account</figcaption><div class="dots" data-of="100" data-on="99" role="img" aria-label="99 of 100"></div></figure><p>10,690 of 10,800 copies, for 100 made-up customers. I opened every file, log and backup and looked for them.</p></div></div>
-        <p class="see"><a href="https://github.com/Sheyashhhh/forget-me" aria-label="See the project: Forget Me">See the project</a> <span>Python, dbt, DuckDB, encryption</span></p>
-      </article>
-      <article>
-        <h3>The Moving Deadline</h3>
-        <p>Can you trust a release date? For Kubernetes, a date in the current release held 85% of the time. A later one held <span class="keep"><button type="button" class="n" aria-expanded="false" aria-controls="from-moving-deadline">19%</button>.</span> I'd only promise what's being worked on now.</p>
-        <div class="from" id="from-moving-deadline"><div><figure><figcaption>Current release, on time</figcaption><div class="dots" data-of="100" data-on="85" role="img" aria-label="85 of 100"></div></figure><figure><figcaption>Later releases, on time</figcaption><div class="dots" data-of="100" data-on="19" role="img" aria-label="19 of 100"></div></figure><p>709 public plans, compared with what really shipped. With 128 later promises to go on, the 19% could be anywhere from 13% to 24%.</p></div></div>
-        <p class="see"><a href="https://github.com/Sheyashhhh/moving-deadline" aria-label="See the project: The Moving Deadline">See the project</a> <span>Python, git history, survival analysis</span></p>
-      </article>
-      <article>
-        <h3>Where the IPO Money Went</h3>
-        <p>Companies tell investors what their money is for. A year or more later, every loan had been repaid, but only <span class="keep"><button type="button" class="n" aria-expanded="false" aria-controls="from-ipo-money">8 of 29</button></span> building and equipment plans were finished. I'd expect the new factory to be late.</p>
-        <div class="from" id="from-ipo-money"><div><figure><figcaption>Loans</figcaption><div class="dots" data-of="13" data-on="13" role="img" aria-label="13 of 13"></div></figure><figure><figcaption>Buildings and equipment</figcaption><div class="dots" data-of="29" data-on="8" role="img" aria-label="8 of 29"></div></figure><p>From 62 public reports, keeping only the ones whose own sums add up. Finished means 99% of the money is spent.</p></div></div>
-        <p class="see"><a href="https://github.com/Sheyashhhh/ipo-money" aria-label="See the project: Where the IPO Money Went">See the project</a> <span>Python, pandas, PDF extraction</span></p>
-      </article>
-    </div>
-  </section>
+<section id="work" data-scene="court" data-bg="#27c281"><div>
+  <p class="tag"><b>My project</b> Settle or Sue</p>
+  <h2>Take the money</h2>
+  <p>Someone's cheque to you bounces, and they offer you part of it now. Do you take it or go to court?</p>
+  <p><b>What I found:</b> I went through 3.3 million Indian cheque-bounce cases. They drag on so long that even a sure win with a free lawyer is worth only about 63% of the cheque today.</p>
+  <form id="court">
+    <label>Where<select id="place"></select></label>
+    <label>Cheque (₹)<input id="cheque" inputmode="numeric" autocomplete="off" value="5,00,000"></label>
+    <label class="wide">Chance you'd get paid <output for="chance">70%</output><input type="range" id="chance" min="10" max="100" step="5" value="70"></label>
+  </form>
+  <p id="floor" aria-live="polite"></p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/settle-or-sue" aria-label="See the project: Settle or Sue">See the project</a> <span>SQL, DuckDB, survival analysis</span></p>
+  <p class="small">Cases filed 2014 to 2018. Assumes money costs you 15% a year and a lawyer ₹20,000 plus ₹15,000 a year. A guide, not legal advice.</p>
+</div></section>
 
-  <section>
-    <h2>Before</h2>
-    <dl>
-      <dt>2026</dt><dd>Co-wrote <a href="/research/">a paper</a> on a small chip that keeps blood pressure steady during dialysis. Published by IEEE.</dd>
-      <dt>2025</dt><dd>Finalist at Drishtikon, IIMS Pune's international case conference.</dd>
-      <dt>2023</dt><dd>Started electronics and telecommunication at VIT Pune. My CGPA is 8.44.</dd>
-    </dl>
-  </section>
+<section id="forget" data-scene="gone" data-bg="#c8a8ff"><div>
+  <p class="tag"><b>My project</b> Forget Me</p>
+  <h2>Try to delete <span id="who">someone</span></h2>
+  <p>This is one customer of a shop I made up. Each dot is a copy of their phone number, email or address. They want it all gone.</p>
+  <div class="pick"><button type="button" data-way="button">Delete account</button><button type="button" data-way="tables">Delete every row</button><button type="button" data-way="mine">Destroy the key</button></div>
+  <p id="left" aria-live="polite"></p>
+  <p><b>What I found:</b> for 100 customers like this, deleting the account left 99% of the copies. Deleting every row left 65%, and most were back the next morning. Destroying the key that locks a customer's details left none.</p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/forget-me" aria-label="See the project: Forget Me">See the project</a> <span>Python, SQL, dbt, DuckDB, encryption</span></p>
+</div></section>
 
-  <section>
-    <h2>Next</h2>
-    <div>
-      <p>I graduate in 2027. If you have messy data and want to know what's going on in it, write to me.</p>
-      <p class="mail"><a href="mailto:shreyash.mundhe03@gmail.com">shreyash.mundhe03@gmail.com</a></p>
-    </div>
-  </section>
+<section id="deadline" data-scene="wait" data-bg="#f1f1ef"><div>
+  <p class="tag"><b>My project</b> The Moving Deadline</p>
+  <h2>Is that date real?</h2>
+  <p>The team behind Kubernetes, which runs a lot of the internet, plans its releases in public. I checked 709 of those plans against what really shipped.</p>
+  <label class="slide">Let time pass<input type="range" id="later" min="0" max="12" step="1" value="0"></label>
+  <p id="out"></p>
+  <p><b>What I found:</b> a date in the current release held 85% of the time. A later one held 19%, and picking a new date didn't help. So I'd only promise what's being worked on now, and give a range for the rest.</p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/moving-deadline" aria-label="See the project: The Moving Deadline">See the project</a> <span>Python, git history, survival analysis</span></p>
+</div></section>
+
+<section id="rest" data-bg="#ff5226">
+  <h2>More of my work</h2>
+  <ul>
+    <li style="background:#ffcf1f"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="92" fill="none" stroke="#141214" stroke-width="12"/><path d="M0 0V-80A80 80 0 1 1 -25 76Z" fill="#141214"/></svg><div><h3><a href="https://github.com/Sheyashhhh/ipo-money">Where the IPO Money Went</a></h3><div class="bars" id="bars"></div></div><p>Companies say what they'll do with your money. A year or more later, every loan had been repaid, but only 28% of the buildings and equipment were finished.</p></li>
+    <li style="background:#ff9d5c"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="90" fill="none" stroke="#141214" stroke-width="12" stroke-dasharray="26 21.12"/><circle cx="-30" r="17" fill="#141214"/><circle cx="30" r="17" fill="#141214"/></svg><div><h3><a href="https://github.com/Sheyashhhh/ghost-buses">Ghost Buses</a></h3><svg class="road" id="road" viewBox="0 0 420 50" aria-hidden="true"><path id="bus" d="M5 6H57Q62 6 62 11V36H56A6 6 0 0 0 44 36H20A6 6 0 0 0 8 36H0V11Q0 6 5 6ZM6 13V23H18V13ZM23 13V23H35V13ZM40 13V23H52V13Z" fill-rule="evenodd" visibility="hidden"/></svg></div><p>1 in 75 Boston buses never showed up. When one goes missing, the next is seven times as likely to go missing too. That tells you where to keep a spare driver.</p></li>
+    <li style="background:#ff9ccb"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#141214"/><path d="M-72 8H-34L-14 -48L14 52L32 8H72" fill="none" stroke="#ff9ccb" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h3><a href="/research/">Hold It Steady</a></h3></div><p>My research paper, IEEE 2026. It's about a small chip that keeps blood pressure steady during dialysis by checking it and correcting it.</p></li>
+  </ul>
+</section>
+
+<section id="bye" data-scene="word" data-bg="#ff5226"><div>
+  <p><a class="mail mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a></p>
+  <p>shreyash.mundhe03@gmail.com</p>
+  <p><a href="https://github.com/Sheyashhhh">GitHub</a></p>
+</div></section>
 </main>
-<script src="/resume/resume.js"></script>
+<div id="tip" hidden></div>
+<script type="module" src="/assets/hush.js"></script>
 </body>
 </html>
